@@ -1,12 +1,12 @@
 @php
-    $links = [
+    $links = array_filter([
         'home' => 'Home',
         'about' => 'About',
         'services' => 'Services',
-        'portfolio' => 'Portfolio',
-        'blog' => 'Blog',
+        'portfolio' => config('site.sections.portfolio') ? 'Portfolio' : null,
+        'blog' => config('site.sections.blog') ? 'Blog' : null,
         'contact' => 'Contact',
-    ];
+    ]);
 @endphp
 
 {{--

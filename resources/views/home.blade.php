@@ -1,15 +1,27 @@
 <x-layouts.site>
-    <x-home.preloader />
     <x-home.header />
 
     <main>
         <x-home.hero />
         <x-home.about />
         <x-home.services />
-        <x-home.gallery />
-        <x-home.pricing />
-        <x-home.testimonials />
-        <x-home.blog />
+
+        @if (config('site.sections.portfolio'))
+            <x-home.gallery />
+        @endif
+
+        @if (config('site.sections.pricing'))
+            <x-home.pricing />
+        @endif
+
+        @if (config('site.sections.testimonials'))
+            <x-home.testimonials />
+        @endif
+
+        @if (config('site.sections.blog'))
+            <x-home.blog />
+        @endif
+
         <x-home.contact />
     </main>
 
