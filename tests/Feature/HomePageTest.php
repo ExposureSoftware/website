@@ -141,7 +141,7 @@ test('the about facts are real, not template numbers', function (): void {
 test('why us gives three real reasons and a way to get in touch', function (): void {
     $html = $this->get('/')
         ->assertOk()
-        ->assertSeeInOrder(['Why Us', 'Big-agency experience', 'Fair pricing', 'Dedicated experience', 'Someone who understands', 'No playing telephone'])
+        ->assertSeeInOrder(['Why Us', 'Big-agency experience', 'Fair pricing', 'free estimate', 'Dedicated experience', 'Someone who understands', 'No playing telephone'])
         ->assertDontSee('Lorem Ipsum is simply dummy')
         ->getContent();
 
