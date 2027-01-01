@@ -10,6 +10,7 @@
         <x-home.pricing />
         <x-home.testimonials />
         <x-home.blog />
+        <x-home.contact />
     </main>
 
     <x-home.footer />
