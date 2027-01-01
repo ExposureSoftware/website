@@ -45,6 +45,7 @@ services:
       DB_CONNECTION: pgsql
       DB_HOST: db
       REDIS_HOST: redis
+      CACHE_STORE: redis
       DB_PORT: 5432
     depends_on:
       - db

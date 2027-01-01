@@ -5,23 +5,32 @@
     "keywords": [],
     "license": "MIT",
     "require": {
-        "php": "~8.3",
-        "laravel/framework": "^12.25",
-        "laravel/tinker": "^2.10.1",
-        "laravel/ui": "^4.6",
-        "league/flysystem-aws-s3-v3": "^3.0"
+        "php": "~8.5",
+        "laravel/framework": "^13.50",
+        "laravel/tinker": "^3.2",
+        "league/flysystem-aws-s3-v3": "^3.35",
+        "livewire/flux": "^2.22",
+        "livewire/livewire": "^4.4"
     },
     "require-dev": {
-        "mockery/mockery": "^1.6",
-        "nunomaduro/collision": "^8.6",
-        "phpunit/phpunit": "^11.5.3",
-        "fakerphp/faker": "^1.23",
-        "laravel/pail": "^1.2.2"
+        "driftingly/rector-laravel": "^2.7",
+        "fakerphp/faker": "^1.24",
+        "larastan/larastan": "^3.16",
+        "laravel/pail": "^1.3",
+        "laravel/pint": "^1.33",
+        "mockery/mockery": "^1.6.15",
+        "nunomaduro/collision": "^8.10",
+        "pestphp/pest": "^5.5",
+        "pestphp/pest-plugin-laravel": "^5.0",
+        "rector/rector": "^2.9"
     },
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
-        "sort-packages": true
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
     },
     "extra": {
         "laravel": {
@@ -43,9 +52,39 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "scripts": {
+        "setup": [
+            "composer install",
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php artisan key:generate",
+            "@php artisan migrate --force",
+            "npm install --ignore-scripts",
+            "npm run build"
+        ],
+        "dev": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php artisan dev"
+        ],
+        "test": [
+            "@php artisan config:clear --ansi @no_additional_args",
+            "@php artisan test"
+        ],
+        "lint": [
+            "rector process --ansi",
+            "pint --ansi"
+        ],
+        "lint:check": [
+            "rector process --dry-run --ansi",
+            "pint --test --ansi"
+        ],
+        "analyse": [
+            "phpstan analyse --memory-limit=1G --ansi"
+        ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
         ],
         "post-root-package-install": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
@@ -53,12 +92,13 @@
         "post-create-project-cmd": [
             "@php artisan key:generate --ansi"
         ],
-        "post-update-cmd": [
-            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
-        ],
-        "dev": [
-            "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite"
+        "pre-package-uninstall": [
+            "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
         ]
+    },
+    "scripts-descriptions": {
+        "lint": "Refactor with Rector, then format with Pint.",
+        "lint:check": "Report what Rector and Pint would change, without changing anything.",
+        "analyse": "Run PHPStan (Larastan) static analysis."
     }
 }

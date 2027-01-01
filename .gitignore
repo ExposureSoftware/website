@@ -12,9 +12,12 @@ Homestead.yaml
 npm-debug.log
 yarn-error.log
 .idea
+/public/build
 public/js
 public/css
 public/assets
 exposure.conf
 exposure.env
 /.nova
+/public/fonts-manifest.dev.json
+_ide_helper.php

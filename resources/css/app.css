@@ -1,0 +1,135 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+/*
+ * Design tokens carried over from the original Bootstrap template
+ * (resources/scss/_variables.scss plus the navy overrides in app.less).
+ */
+@theme {
+    --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+
+    /* Bootstrap 4 breakpoints, so the layout reflows where it always has. */
+    --breakpoint-sm: 36rem; /* 576px */
+    --breakpoint-md: 48rem; /* 768px */
+    --breakpoint-lg: 62rem; /* 992px */
+    --breakpoint-xl: 75rem; /* 1200px */
+    --breakpoint-2xl: 87.5rem; /* 1400px */
+
+    --color-page: #f8fafc;
+    --color-ink: #222222;
+    --color-heading: #404040;
+    --color-body: #798795;
+    --color-line: #dedede4f;
+    --color-soft: #f6f6f6;
+
+    --color-brand-sky: #4bb3f9;
+    --color-brand-rose: #f23559;
+    --color-brand-coral: #f14836;
+    --color-brand-green: #63b85f;
+    --color-brand-star: #ffa800;
+
+    /* Flux reads its accent from these. */
+    --color-accent: navy;
+    --color-accent-content: navy;
+    --color-accent-foreground: #ffffff;
+
+    --shadow-soft: 0 20px 50px 0 rgb(0 0 0 / 0.05);
+    --shadow-card: 0 0 30px 0 rgb(0 0 0 / 0.1);
+    --shadow-float: 0 30px 70px 0 rgb(0 0 0 / 0.07);
+
+    --animate-spin-slow: spin 1.2s linear infinite;
+}
+
+/* The Bootstrap .container: fixed widths per breakpoint with 15px gutters. */
+@utility site-container {
+    margin-inline: auto;
+    padding-inline: 15px;
+    width: 100%;
+
+    @media (width >= 36rem) { max-width: 540px; }
+    @media (width >= 48rem) { max-width: 720px; }
+    @media (width >= 62rem) { max-width: 960px; }
+    @media (width >= 75rem) { max-width: 1140px; }
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-page font-sans text-[0.9rem] leading-[1.6] text-body antialiased;
+        overflow-x: hidden;
+    }
+
+    /*
+     * The original page loaded Bootstrap's reboot after the theme, so these
+     * Bootstrap values (not the theme's 800 weight and zero margins) are what
+     * actually rendered.
+     */
+    h1, h2, h3, h4, h5, h6 {
+        @apply mb-2 leading-[1.2] font-medium text-heading;
+    }
+
+    p {
+        @apply mb-4 text-sm leading-6 text-body;
+    }
+
+    /* Leave room for the fixed header when jumping to a section. */
+    section[id], [data-section] {
+        scroll-margin-top: 80px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+/*
+ * Scroll-triggered entrance animations (replaces WOW.js + animate.css).
+ * Elements with data-reveal="fade-up|fade|fade-up-big|fade-right-big" start
+ * hidden and animate in once resources/js/app.js marks them visible.
+ */
+@layer components {
+    [data-reveal] {
+        opacity: 0;
+        animation-duration: 1s;
+        animation-fill-mode: both;
+        animation-delay: var(--reveal-delay, 0s);
+    }
+
+    [data-reveal].is-revealed { animation-name: reveal-fade; }
+    [data-reveal='fade-up'].is-revealed { animation-name: reveal-fade-up; }
+    [data-reveal='fade-up-big'].is-revealed { animation-name: reveal-fade-up-big; }
+    [data-reveal='fade-right-big'].is-revealed { animation-name: reveal-fade-right-big; }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-reveal] {
+            opacity: 1;
+            animation: none !important;
+        }
+    }
+}
+
+@keyframes reveal-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes reveal-fade-up {
+    from { opacity: 0; transform: translate3d(0, 100%, 0); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes reveal-fade-up-big {
+    from { opacity: 0; transform: translate3d(0, 2000px, 0); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes reveal-fade-right-big {
+    from { opacity: 0; transform: translate3d(2000px, 0, 0); }
+    to { opacity: 1; transform: none; }
+}

@@ -11,6 +11,13 @@ return [
         ],
     ],
 
+    /*
+    | Where messages from the site's contact form are delivered.
+    */
+    'contact' => [
+        'address' => env('MAIL_CONTACT_ADDRESS', env('MAIL_FROM_ADDRESS', 'hello@example.com')),
+    ],
+
     'markdown' => [
         'theme' => 'default',
 

@@ -1,0 +1,15 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app/
+        - bootstrap/app.php
+        - config/
+        - database/
+        - routes/
+
+    # Pest binds $this to the TestCase at runtime, which PHPStan can't see,
+    # so tests/ is left to Pest.
+
+    level: max

@@ -1,33 +1,18 @@
-<!doctype html>
-<html class="no-js" lang="en">
+<x-layouts.site>
+    <x-home.preloader />
+    <x-home.header />
 
-<head>
-    <meta charset="utf-8">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <main>
+        <x-home.hero />
+        <x-home.about />
+        <x-home.services />
+        <x-home.gallery />
+        <x-home.pricing />
+        <x-home.testimonials />
+        <x-home.blog />
+        <x-home.contact />
+    </main>
 
-    <title>{{ config('app.name') }}</title>
-
-    <meta name="description" content="">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!--====== Favicon Icon ======-->
-    <link rel="shortcut icon" href="https://exposuresoftware.s3.amazonaws.com/images/logo.svg" type="image/svg">
-
-    <link rel="stylesheet" href="/css/all.css">
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/app.css">
-
-    <script src="{{ asset('js/prereqs.js') }}" defer></script>
-    <script src="{{ asset('js/app.js') }}" defer></script>
-</head>
-
-<body>
-<!--[if IE]>
-<p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
-<![endif]-->
-
-<div id="app">
-    <spa></spa>
-</div>
-</body>
-</html>
+    <x-home.footer />
+    <x-home.to-top />
+</x-layouts.site>
