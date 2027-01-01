@@ -1,102 +1,87 @@
 <?php
 
-namespace Tests\Feature;
-
 use App\Mail\ContactMessage;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
-use Tests\TestCase;
 
-class ContactFormTest extends TestCase
-{
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Mail::fake();
+    config(['mail.contact.address' => 'inbox@example.test']);
+});
 
-        Mail::fake();
-        config(['mail.contact.address' => 'inbox@example.test']);
-    }
+test('the home page includes the contact form', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSeeLivewire('contact-form');
+});
 
-    public function test_the_home_page_includes_the_contact_form(): void
-    {
-        $this->get('/')
-            ->assertOk()
-            ->assertSeeLivewire('contact-form');
-    }
+test('a valid message is emailed to the contact address', function () {
+    Livewire::test('contact-form')
+        ->set('name', 'Ada Lovelace')
+        ->set('email', 'ada@example.test')
+        ->set('message', 'I would like to talk about a project.')
+        ->call('send')
+        ->assertHasNoErrors()
+        ->assertSet('sent', true)
+        ->assertSet('name', '')
+        ->assertSet('email', '')
+        ->assertSet('message', '');
 
-    public function test_a_valid_message_is_emailed_to_the_contact_address(): void
-    {
-        Livewire::test('contact-form')
-            ->set('name', 'Ada Lovelace')
-            ->set('email', 'ada@example.test')
-            ->set('message', 'I would like to talk about a project.')
-            ->call('send')
-            ->assertHasNoErrors()
-            ->assertSet('sent', true)
-            ->assertSet('name', '')
-            ->assertSet('email', '')
-            ->assertSet('message', '');
+    Mail::assertSent(ContactMessage::class, function (ContactMessage $mail) {
+        return $mail->hasTo('inbox@example.test')
+            && $mail->hasReplyTo('ada@example.test')
+            && $mail->senderName === 'Ada Lovelace'
+            && $mail->body === 'I would like to talk about a project.';
+    });
+});
 
-        Mail::assertSent(ContactMessage::class, function (ContactMessage $mail) {
-            return $mail->hasTo('inbox@example.test')
-                && $mail->hasReplyTo('ada@example.test')
-                && $mail->senderName === 'Ada Lovelace'
-                && $mail->body === 'I would like to talk about a project.';
-        });
-    }
+test('all fields are required', function () {
+    Livewire::test('contact-form')
+        ->call('send')
+        ->assertHasErrors(['name' => 'required', 'email' => 'required', 'message' => 'required'])
+        ->assertSet('sent', false);
 
-    public function test_all_fields_are_required(): void
-    {
-        Livewire::test('contact-form')
-            ->call('send')
-            ->assertHasErrors(['name' => 'required', 'email' => 'required', 'message' => 'required'])
-            ->assertSet('sent', false);
+    Mail::assertNothingSent();
+});
 
-        Mail::assertNothingSent();
-    }
+test('the email must be valid', function () {
+    Livewire::test('contact-form')
+        ->set('name', 'Ada Lovelace')
+        ->set('email', 'not-an-email')
+        ->set('message', 'Hello')
+        ->call('send')
+        ->assertHasErrors(['email' => 'email']);
 
-    public function test_the_email_must_be_valid(): void
-    {
-        Livewire::test('contact-form')
-            ->set('name', 'Ada Lovelace')
-            ->set('email', 'not-an-email')
-            ->set('message', 'Hello')
-            ->call('send')
-            ->assertHasErrors(['email' => 'email']);
+    Mail::assertNothingSent();
+});
 
-        Mail::assertNothingSent();
-    }
+test('the name cannot contain line breaks', function () {
+    Livewire::test('contact-form')
+        ->set('name', "Ada\r\nBcc: someone@example.test")
+        ->set('email', 'ada@example.test')
+        ->set('message', 'Hello')
+        ->call('send')
+        ->assertHasErrors(['name' => 'not_regex']);
 
-    public function test_the_name_cannot_contain_line_breaks(): void
-    {
-        Livewire::test('contact-form')
-            ->set('name', "Ada\r\nBcc: someone@example.test")
-            ->set('email', 'ada@example.test')
-            ->set('message', 'Hello')
-            ->call('send')
-            ->assertHasErrors(['name' => 'not_regex']);
+    Mail::assertNothingSent();
+});
 
-        Mail::assertNothingSent();
-    }
+test('submissions are rate limited', function () {
+    $form = Livewire::test('contact-form');
 
-    public function test_submissions_are_rate_limited(): void
-    {
-        $form = Livewire::test('contact-form');
-
-        foreach (range(1, 5) as $attempt) {
-            $form->set('name', 'Ada Lovelace')
-                ->set('email', 'ada@example.test')
-                ->set('message', "Message {$attempt}")
-                ->call('send')
-                ->assertHasNoErrors();
-        }
-
+    foreach (range(1, 5) as $attempt) {
         $form->set('name', 'Ada Lovelace')
             ->set('email', 'ada@example.test')
-            ->set('message', 'One too many')
+            ->set('message', "Message {$attempt}")
             ->call('send')
-            ->assertHasErrors('message');
-
-        Mail::assertSentCount(5);
+            ->assertHasNoErrors();
     }
-}
+
+    $form->set('name', 'Ada Lovelace')
+        ->set('email', 'ada@example.test')
+        ->set('message', 'One too many')
+        ->call('send')
+        ->assertHasErrors('message');
+
+    Mail::assertSentCount(5);
+});
