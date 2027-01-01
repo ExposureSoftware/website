@@ -14,6 +14,4 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:api')->get('/user', static function (Request $request) {
-    return $request->user();
-});
+Route::middleware('auth:api')->get('/user', static fn (Request $request) => $request->user());

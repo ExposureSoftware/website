@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('projects', static function (Blueprint $table) {
+        Schema::create('projects', static function (Blueprint $table): void {
             $table->bigInteger('id', true);
             $table->bigInteger('client_id');
             $table->string('name');

@@ -4,18 +4,18 @@ use App\Mail\ContactMessage;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mail::fake();
     config(['mail.contact.address' => 'inbox@example.test']);
 });
 
-test('the home page includes the contact form', function () {
+test('the home page includes the contact form', function (): void {
     $this->get('/')
         ->assertOk()
         ->assertSeeLivewire('contact-form');
 });
 
-test('a valid message is emailed to the contact address', function () {
+test('a valid message is emailed to the contact address', function (): void {
     Livewire::test('contact-form')
         ->set('name', 'Ada Lovelace')
         ->set('email', 'ada@example.test')
@@ -27,15 +27,13 @@ test('a valid message is emailed to the contact address', function () {
         ->assertSet('email', '')
         ->assertSet('message', '');
 
-    Mail::assertSent(ContactMessage::class, function (ContactMessage $mail) {
-        return $mail->hasTo('inbox@example.test')
-            && $mail->hasReplyTo('ada@example.test')
-            && $mail->senderName === 'Ada Lovelace'
-            && $mail->body === 'I would like to talk about a project.';
-    });
+    Mail::assertSent(ContactMessage::class, fn (ContactMessage $mail): bool => $mail->hasTo('inbox@example.test')
+        && $mail->hasReplyTo('ada@example.test')
+        && $mail->senderName === 'Ada Lovelace'
+        && $mail->body === 'I would like to talk about a project.');
 });
 
-test('all fields are required', function () {
+test('all fields are required', function (): void {
     Livewire::test('contact-form')
         ->call('send')
         ->assertHasErrors(['name' => 'required', 'email' => 'required', 'message' => 'required'])
@@ -44,7 +42,7 @@ test('all fields are required', function () {
     Mail::assertNothingSent();
 });
 
-test('the email must be valid', function () {
+test('the email must be valid', function (): void {
     Livewire::test('contact-form')
         ->set('name', 'Ada Lovelace')
         ->set('email', 'not-an-email')
@@ -55,7 +53,7 @@ test('the email must be valid', function () {
     Mail::assertNothingSent();
 });
 
-test('the name cannot contain line breaks', function () {
+test('the name cannot contain line breaks', function (): void {
     Livewire::test('contact-form')
         ->set('name', "Ada\r\nBcc: someone@example.test")
         ->set('email', 'ada@example.test')
@@ -66,7 +64,7 @@ test('the name cannot contain line breaks', function () {
     Mail::assertNothingSent();
 });
 
-test('submissions are rate limited', function () {
+test('submissions are rate limited', function (): void {
     $form = Livewire::test('contact-form');
 
     foreach (range(1, 5) as $attempt) {

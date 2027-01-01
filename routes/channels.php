@@ -14,6 +14,4 @@
 use App\Models\User;
 use Illuminate\Support\Facades\Broadcast;
 
-Broadcast::channel('App.Models.User.{id}', static function (User $user, int $id): bool {
-    return $user->id === $id;
-});
+Broadcast::channel('App.Models.User.{id}', static fn (User $user, int $id): bool => $user->id === $id);
