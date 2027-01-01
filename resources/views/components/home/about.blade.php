@@ -1,22 +1,81 @@
+@php
+    /**
+     * Facts shown under the introduction. A numeric value counts up when it
+     * scrolls into view; anything else is shown as written.
+     *
+     * @var list<array{value: int|string, suffix?: string, label: string, gradient: string}> $facts
+     */
+    $facts = [
+        ['value' => 25, 'suffix' => '+', 'label' => 'Years of professional experience', 'gradient' => 'from-cyan-300 to-azure-600'],
+        ['value' => 'Laravel', 'label' => 'Our framework of choice since 2015', 'gradient' => 'from-azure-600 to-violet-700'],
+        ['value' => 'Central FL', 'label' => 'Based in Plant City', 'gradient' => 'from-violet-700 to-navy-950'],
+    ];
+@endphp
+
 <section id="about" class="pt-[115px]">
     <div class="site-container">
         <div class="mx-auto text-center lg:w-9/12" data-reveal="fade-up" style="--reveal-delay: 0.3s">
-            <h6 class="text-base font-normal tracking-[5px] uppercase text-accent-content md:text-lg">Welcome</h6>
-            <h3 class="pt-2.5 text-2xl font-normal md:text-[32px]">
-                <span class="font-bold">Our 10 years working experience to</span> take care of your business goal.
-            </h3>
+            <h2 class="text-base font-normal tracking-[5px] uppercase text-accent-content md:text-lg">About Us</h2>
+            <p class="pt-2.5 text-2xl leading-snug font-normal text-heading md:text-[32px]">
+                <span class="font-bold">More than 25 years</span> of professional experience, working for you.
+            </p>
         </div>
 
         <div class="mt-[60px] text-center" data-reveal="fade" style="--reveal-delay: 0.5s">
-            <img src="{{ asset('assets/images/about.png') }}" alt="" class="inline-block">
+            <img src="{{ asset('assets/images/about.png') }}" alt="" class="inline-block max-w-full">
         </div>
 
         <div class="mx-auto pt-[45px] lg:w-10/12">
             <p data-reveal="fade-up" style="--reveal-delay: 0.4s">
-                Duis et metus et massa tempus lacinia. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per
-                inceptos himenaeos. Maecenas ultricies, orci molestie blandit interdum. ipsum ante pellentesque nisl, eget
-                mollis turpis quam nec eros. ultricies, orci molestie blandit interdum.
+                Exposure Software is a web development company based in Plant City, right between Tampa and Orlando.
+                It was founded in 2020 by Marshall Davis, who brings more than 25 years of professional experience to every
+                project, including the last decade building and running web applications in PHP and Laravel.
             </p>
+
+            <p data-reveal="fade-up" style="--reveal-delay: 0.5s">
+                That decade took him through a Tampa software agency, lead engineering roles, and a staff engineer and
+                engineering manager position at a fast-growing sports-technology company: leading development teams,
+                moving products between cloud providers, automating testing and deployment, and keeping long-running
+                applications upgraded and healthy. Exposure Software puts that experience to work directly for local
+                businesses and new ventures.
+            </p>
+
+            <dl class="grid gap-x-[30px] pt-[30px] sm:grid-cols-3">
+                @foreach ($facts as $fact)
+                    <div class="mt-[30px] flex" data-reveal="fade-up" style="--reveal-delay: {{ 0.3 * $loop->iteration }}s">
+                        {{-- Two slanted bars in the logo's gradient --}}
+                        <div class="relative w-[55px] shrink-0" aria-hidden="true">
+                            @foreach (['left-[15px] -bottom-px opacity-50', 'left-3'] as $position)
+                                <span class="relative inline-block h-[70px] w-3.5 rotate-[25deg] bg-linear-to-r sm:max-md:w-2.5 {{ $fact['gradient'] }} {{ $position }} [clip-path:polygon(0_0,100%_12px,100%_calc(100%-6px),0_100%)]"></span>
+                            @endforeach
+                        </div>
+
+                        <div class="flex flex-col-reverse justify-end pl-2.5">
+                            <dt class="font-medium">{{ $fact['label'] }}</dt>
+                            <dd class="text-[32px] leading-[50px] font-bold text-ink sm:max-md:text-2xl lg:text-[40px]">
+                                @if (is_int($fact['value']))
+                                    <span
+                                        x-data="{ value: {{ $fact['value'] }}, target: {{ $fact['value'] }} }"
+                                        x-intersect.once="
+                                            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                                            const start = performance.now();
+                                            const tick = (now) => {
+                                                const progress = Math.min((now - start) / 1000, 1);
+                                                value = Math.round(target * (1 - Math.pow(1 - progress, 3)));
+                                                if (progress < 1) requestAnimationFrame(tick);
+                                            };
+                                            requestAnimationFrame(tick);
+                                        "
+                                        x-text="value"
+                                    >{{ $fact['value'] }}</span>{{ $fact['suffix'] ?? '' }}
+                                @else
+                                    {{ $fact['value'] }}
+                                @endif
+                            </dd>
+                        </div>
+                    </div>
+                @endforeach
+            </dl>
         </div>
     </div>
 </section>

@@ -122,3 +122,20 @@ test('the default title and description fit in search results', function (): voi
     expect(mb_strlen((string) config('site.title')))->toBeLessThanOrEqual(60)
         ->and(mb_strlen((string) config('site.description')))->toBeLessThanOrEqual(160);
 });
+
+test('the about section introduces the company and its founder', function (): void {
+    $this->get('/')
+        ->assertOk()
+        ->assertSeeInOrder(['About Us', 'More than 25 years', 'based in Plant City', 'founded in 2020 by Marshall Davis'])
+        ->assertDontSee('Our 10 years working experience')
+        ->assertDontSee('Duis et metus');
+});
+
+test('the about facts are real, not template numbers', function (): void {
+    $this->get('/')
+        ->assertOk()
+        ->assertSeeInOrder(['Years of professional experience', '25', 'since 2015', 'Laravel', 'Based in Plant City', 'Central FL'])
+        ->assertDontSee('Satisfaction')
+        ->assertDontSee('>350<', false)
+        ->assertDontSee('>870<', false);
+});
