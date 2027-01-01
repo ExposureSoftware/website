@@ -1,0 +1,91 @@
+<?php
+
+beforeEach(function (): void {
+    config([
+        'site.contact' => ['email' => null, 'phone' => null, 'location' => null],
+        'site.social' => array_fill_keys(['LinkedIn', 'GitHub', 'X', 'Facebook', 'Instagram'], null),
+    ]);
+});
+
+test('placeholder sections are hidden by default', function (): void {
+    $this->get('/')
+        ->assertOk()
+        ->assertDontSee('id="portfolio"', false)
+        ->assertDontSee('id="pricing"', false)
+        ->assertDontSee('id="testimonial"', false)
+        ->assertDontSee('id="brand"', false)
+        ->assertDontSee('id="blog"', false)
+        ->assertDontSee('href="#portfolio"', false)
+        ->assertDontSee('href="#blog"', false)
+        ->assertSee('href="#services"', false)
+        ->assertSee('href="#contact"', false);
+});
+
+test('an enabled section is rendered and linked from the navigation', function (string $section, string $id): void {
+    config(["site.sections.{$section}" => true]);
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee("id=\"{$id}\"", false);
+})->with([
+    'portfolio' => ['portfolio', 'portfolio'],
+    'pricing' => ['pricing', 'pricing'],
+    'testimonials' => ['testimonials', 'testimonial'],
+    'blog' => ['blog', 'blog'],
+]);
+
+test('portfolio and blog get navigation links when enabled', function (): void {
+    config(['site.sections.portfolio' => true, 'site.sections.blog' => true]);
+
+    $this->get('/')
+        ->assertSee('href="#portfolio"', false)
+        ->assertSee('href="#blog"', false);
+});
+
+test('template contact details and fabricated stats are gone', function (): void {
+    $this->get('/')
+        ->assertOk()
+        ->assertDontSee('uideck')
+        ->assertDontSee('Melbourne')
+        ->assertDontSee('+99 000')
+        ->assertDontSee('Satisfaction');
+});
+
+test('no contact details or social links render when none are configured', function (): void {
+    $this->get('/')
+        ->assertOk()
+        ->assertDontSee('mailto:', false)
+        ->assertDontSee('tel:', false)
+        ->assertDontSee('aria-label="LinkedIn"', false);
+});
+
+test('configured contact details are shown and linked', function (): void {
+    config(['site.contact' => [
+        'email' => 'hello@example.test',
+        'phone' => '+1 (555) 010-0199',
+        'location' => 'Tampa, Florida',
+    ]]);
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('href="mailto:hello@example.test"', false)
+        ->assertSee('href="tel:+15550100199"', false)
+        ->assertSee('+1 (555) 010-0199')
+        ->assertSee('Tampa, Florida');
+});
+
+test('only configured social profiles are linked', function (): void {
+    config([
+        'site.social.LinkedIn' => 'https://www.linkedin.com/company/example',
+        'site.social.GitHub' => 'https://github.com/example',
+    ]);
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('href="https://www.linkedin.com/company/example"', false)
+        ->assertSee('href="https://github.com/example"', false)
+        ->assertSee('aria-label="GitHub"', false)
+        ->assertDontSee('aria-label="Facebook"', false)
+        ->assertDontSee('aria-label="Instagram"', false)
+        ->assertDontSee('aria-label="X"', false);
+});
