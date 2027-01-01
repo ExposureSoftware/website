@@ -3,6 +3,13 @@
 return [
 
     /*
+    | Default page title and meta description, used by search results and
+    | link previews. A page can pass its own to the site layout.
+    */
+    'title' => 'Exposure Software | Web Development in Central Florida',
+    'description' => 'Web development for small and mid-sized businesses across Central Florida, from Tampa to Orlando. Websites and web apps, from first idea to launch.',
+
+    /*
     | Home page sections that can be turned off until they have real content.
     | A disabled section is neither rendered nor linked from the navigation.
     */
