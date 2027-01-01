@@ -14,23 +14,23 @@ return [
     ],
 
     /*
-    | Public contact details shown on the site. Anything left empty is hidden.
+    | Public contact details shown on the site. Anything left null is hidden.
     */
     'contact' => [
-        'email' => env('SITE_CONTACT_EMAIL'),
-        'phone' => env('SITE_CONTACT_PHONE'),
-        'location' => env('SITE_CONTACT_LOCATION'),
+        'email' => null,
+        'phone' => null,
+        'location' => null,
     ],
 
     /*
-    | Social profile URLs, keyed by network. Networks without a URL are hidden.
+    | Social profile URLs, keyed by network. Networks left null are hidden.
     */
     'social' => [
-        'LinkedIn' => env('SITE_SOCIAL_LINKEDIN'),
-        'GitHub' => env('SITE_SOCIAL_GITHUB'),
-        'X' => env('SITE_SOCIAL_X'),
-        'Facebook' => env('SITE_SOCIAL_FACEBOOK'),
-        'Instagram' => env('SITE_SOCIAL_INSTAGRAM'),
+        'LinkedIn' => null,
+        'GitHub' => null,
+        'X' => null,
+        'Facebook' => null,
+        'Instagram' => null,
     ],
 
 ];
