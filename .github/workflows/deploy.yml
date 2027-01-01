@@ -1,0 +1,105 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=sha,prefix=sha-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::635943190281:role/exposure-github-actions
+          aws-region: us-east-1
+
+      - name: Login to Amazon ECR
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: exposuresoftware.dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+  deploy:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::635943190281:role/exposure-github-actions
+          aws-region: us-east-1
+
+      - name: Read infrastructure repo token
+        uses: aws-actions/aws-secretsmanager-get-secrets@v2
+        with:
+          secret-ids: INFRA_REPO,exposure/infrastructure-repo
+          parse-json-secrets: true
+
+      - name: Checkout infrastructure repo
+        uses: actions/checkout@v4
+        with:
+          repository: ExposureSoftware/infrastructure
+          path: infrastructure
+          token: ${{ env.INFRA_REPO_TOKEN }}
+          sparse-checkout: |
+            helm/tenants/exposure-software
+            helm/charts/laravel
+
+      - name: Update kubeconfig
+        run: aws eks update-kubeconfig --region us-east-1 --name exposure-eks
+
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+
+      - name: Build Helm dependencies
+        run: |
+          helm dependency build infrastructure/helm/tenants/exposure-software
+
+      - name: Deploy
+        run: |
+          helm upgrade --install exposure-software infrastructure/helm/tenants/exposure-software \
+            --namespace exposure-software \
+            --create-namespace \
+            --set laravel.image.app.repository=ghcr.io/$(echo ${{ env.IMAGE_NAME }} | tr '[:upper:]' '[:lower:]') \
+            --set laravel.image.app.tag=sha-$(echo ${{ github.sha }} | cut -c1-7)
