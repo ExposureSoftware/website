@@ -8,6 +8,7 @@ COPY composer.json composer.lock ./
 
 # Install dependencies (no dev dependencies for production)
 RUN composer install \
+    --no-dev \
     --no-scripts \
     --no-interaction \
     --prefer-dist \
@@ -49,7 +50,7 @@ COPY --from=composer-builder --chown=www-data:www-data /app/vendor ./vendor
 COPY --from=node-builder --chown=www-data:www-data /app/public ./public
 
 # Generate optimized autoloader
-RUN composer dump-autoload --optimize
+RUN composer dump-autoload --optimize --no-dev
 
 # Create necessary directories and set permissions
 RUN mkdir -p storage/framework/cache \
