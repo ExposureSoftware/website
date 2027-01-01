@@ -1,0 +1,35 @@
+<?php
+
+test('the page links self-hosted icons that exist', function (): void {
+    $html = $this->get('/')->assertOk()->getContent();
+
+    preg_match_all('/<link rel="(?:icon|apple-touch-icon|manifest)" href="([^"]+)"/', $html, $matches);
+
+    expect($matches[1])->toHaveCount(3);
+
+    foreach ($matches[1] as $href) {
+        expect($href)->toStartWith(config('app.url'))
+            ->and(public_path(parse_url($href, PHP_URL_PATH)))->toBeFile();
+    }
+});
+
+test('the header and footer use the self-hosted logo', function (): void {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee(asset('assets/images/logo.png'), false)
+        ->assertDontSee('s3.amazonaws.com', false);
+});
+
+test('the web manifest is valid and its icons exist', function (): void {
+    $manifest = json_decode((string) file_get_contents(public_path('site.webmanifest')), true, flags: JSON_THROW_ON_ERROR);
+
+    expect($manifest)->toMatchArray(['name' => 'Exposure Software', 'start_url' => '/', 'theme_color' => '#0b1a2e'])
+        ->and($manifest['icons'])->not->toBeEmpty();
+
+    foreach ($manifest['icons'] as $icon) {
+        expect(public_path(ltrim($icon['src'], '/')))->toBeFile();
+
+        [$width, $height] = getimagesize(public_path(ltrim($icon['src'], '/')));
+        expect("{$width}x{$height}")->toBe($icon['sizes']);
+    }
+});

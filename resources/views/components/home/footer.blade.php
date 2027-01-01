@@ -26,7 +26,7 @@
         <div class="grid gap-x-[30px] pt-[30px] pb-[70px] sm:grid-cols-2 lg:grid-cols-4">
             <div class="pt-10 sm:order-1">
                 <a href="#home" class="inline-flex items-center gap-1.5 text-black">
-                    <img class="h-[30px]" src="https://exposuresoftware.s3.amazonaws.com/images/logo.svg" alt="">
+                    <img class="h-10 w-10" src="{{ asset('assets/images/logo.png') }}" alt="" width="40" height="40">
                     Exposure Software
                 </a>
                 <p class="pt-[25px] text-base">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Repellendus, repudiandae! Totam, nemo sed? Provident.</p>

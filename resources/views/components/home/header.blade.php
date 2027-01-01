@@ -47,7 +47,7 @@
     <div class="site-container">
         <nav class="relative flex flex-wrap items-center justify-between transition-all duration-300" :class="atTop ? 'px-4 py-2' : 'py-2.5'">
             <a href="#home" class="flex items-center gap-1.5 text-lg text-black">
-                <img class="h-[30px]" src="https://exposuresoftware.s3.amazonaws.com/images/logo.svg" alt="">
+                <img class="h-10 w-10" src="{{ asset('assets/images/logo.png') }}" alt="" width="40" height="40">
                 <span><strong>Exposure</strong> Software</span>
             </a>
 
