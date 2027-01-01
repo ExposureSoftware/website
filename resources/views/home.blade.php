@@ -6,13 +6,10 @@
         <x-home.about />
         <x-home.services />
         <x-home.why-us />
+        <x-home.how-we-work />
 
         @if (config('site.sections.portfolio'))
             <x-home.gallery />
-        @endif
-
-        @if (config('site.sections.pricing'))
-            <x-home.pricing />
         @endif
 
         @if (config('site.sections.testimonials'))

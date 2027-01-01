@@ -11,7 +11,6 @@ test('placeholder sections are hidden by default', function (): void {
     $this->get('/')
         ->assertOk()
         ->assertDontSee('id="portfolio"', false)
-        ->assertDontSee('id="pricing"', false)
         ->assertDontSee('id="testimonial"', false)
         ->assertDontSee('id="brand"', false)
         ->assertDontSee('id="blog"', false)
@@ -29,7 +28,6 @@ test('an enabled section is rendered and linked from the navigation', function (
         ->assertSee("id=\"{$id}\"", false);
 })->with([
     'portfolio' => ['portfolio', 'portfolio'],
-    'pricing' => ['pricing', 'pricing'],
     'testimonials' => ['testimonials', 'testimonial'],
     'blog' => ['blog', 'blog'],
 ]);
@@ -172,4 +170,17 @@ test('each service says what it includes', function (): void {
         ->assertSee('Planned with you before any code is written')
         ->assertSee('An outside review of your code and infrastructure')
         ->assertSee('Monitoring, backups and security updates');
+});
+
+test('how we work explains billing without publishing rates', function (): void {
+    $html = $this->get('/')
+        ->assertOk()
+        ->assertSeeInOrder(['How We Work', 'Clear billing', 'Free estimate', 'Pay as you go', 'rounded down', 'Prepaid hours', 'weekly update'])
+        ->getContent();
+
+    expect($html)
+        ->not->toContain('id="pricing"')
+        ->not->toMatch('/\$\s?\d/')
+        ->not->toContain('refund')
+        ->toMatch('/support agreement.*?<a[^>]+href="#contact"/s');
 });
