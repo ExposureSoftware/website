@@ -3,6 +3,7 @@
         'home' => 'Home',
         'about' => 'About',
         'services' => 'Services',
+        'how-we-work' => 'How We Work',
         'portfolio' => config('site.sections.portfolio') ? 'Portfolio' : null,
         'blog' => config('site.sections.blog') ? 'Blog' : null,
         'contact' => 'Contact',

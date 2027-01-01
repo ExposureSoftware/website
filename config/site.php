@@ -15,7 +15,6 @@ return [
     */
     'sections' => [
         'portfolio' => false,
-        'pricing' => false,
         'testimonials' => false,
         'blog' => false,
     ],

@@ -7,7 +7,7 @@
             'icon' => 'banknotes',
             'color' => 'bg-cyan-300 text-navy-950',
             'title' => 'Fair pricing',
-            'body' => 'You pay for the work, not for an agency\'s overhead. There are no account managers or sales teams built into your bill, and every project is scoped clearly up front so you know what you\'re paying for.',
+            'body' => 'You pay for the work, not for an agency\'s overhead. There are no account managers or sales teams built into your bill. Every project starts with a free estimate, and a weekly update shows exactly what you\'re paying for.',
         ],
         [
             'icon' => 'academic-cap',
