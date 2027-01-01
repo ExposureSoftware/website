@@ -23,7 +23,7 @@
                         </div>
                         <div class="pl-5">
                             @if ($detail['href'])
-                                <a href="{{ $detail['href'] }}" class="text-ink transition-colors duration-300 hover:text-accent">{{ $detail['text'] }}</a>
+                                <a href="{{ $detail['href'] }}" class="text-ink transition-colors duration-300 hover:text-accent-content">{{ $detail['text'] }}</a>
                             @else
                                 <p class="mb-0 text-ink">{{ $detail['text'] }}</p>
                             @endif
@@ -35,7 +35,7 @@
 
         <div class="pt-[115px]" data-reveal="fade-up-big" style="--reveal-delay: 0.5s">
             <h4 class="pb-2.5 text-[26px] font-bold text-black md:text-[32px]">
-                <flux:icon.envelope class="mr-2 inline-block size-8 align-[-4px] text-accent" />
+                <flux:icon.envelope class="mr-2 inline-block size-8 align-[-4px] text-accent-content" />
                 Leave <span class="font-normal">A Message.</span>
             </h4>
 

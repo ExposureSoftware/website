@@ -2,7 +2,7 @@
     <div class="site-container">
         <div class="pt-[150px] lg:w-7/12 lg:pt-0">
             <h1 class="text-[28px] font-normal text-black sm:text-[34px] md:text-[60px] lg:text-[48px] xl:text-[60px] [&_b]:font-bold" data-reveal="fade-up" style="--reveal-delay: 0.2s">
-                <b>Your</b> <span class="text-accent">Consultancy</span> Partner for <b>Growth.</b>
+                <b>Your</b> <span class="text-accent-content">Consultancy</span> Partner for <b>Growth.</b>
             </h1>
 
             <p class="max-w-[490px] pt-10 text-base" data-reveal="fade-up" style="--reveal-delay: 0.5s">

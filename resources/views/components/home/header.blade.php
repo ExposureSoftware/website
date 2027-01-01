@@ -75,8 +75,8 @@
                             <a
                                 href="#{{ $id }}"
                                 @click="open = false"
-                                class="block py-1 text-base font-black text-ink transition-colors duration-300 hover:text-accent lg:py-2.5"
-                                :class="active === '{{ $id }}' && 'text-accent!'"
+                                class="block py-1 text-base font-black text-ink transition-colors duration-300 hover:text-accent-content lg:py-2.5"
+                                :class="active === '{{ $id }}' && 'text-accent-content!'"
                                 :aria-current="active === '{{ $id }}' ? 'true' : null"
                             >{{ $label }}</a>
                         </li>

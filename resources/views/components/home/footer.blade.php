@@ -62,7 +62,7 @@
                         <ul class="mt-10 flex gap-[26px]">
                             @foreach ($social as $name => $profile)
                                 <li>
-                                    <a href="{{ $profile['url'] }}" class="text-body transition-colors duration-300 hover:text-accent" aria-label="{{ $name }}" rel="me noopener" target="_blank">
+                                    <a href="{{ $profile['url'] }}" class="text-body transition-colors duration-300 hover:text-accent-content" aria-label="{{ $name }}" rel="me noopener" target="_blank">
                                         <svg class="size-[22px] fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $profile['path'] }}" /></svg>
                                     </a>
                                 </li>

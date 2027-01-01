@@ -24,7 +24,7 @@
                         style="--reveal-delay: {{ $plan['delay'] }}"
                     >
                         <span class="text-[42px] text-ink">
-                            <b class="font-extrabold">{{ $plan['price'] }}</b>/m.<span class="text-lg font-bold text-accent">$</span>
+                            <b class="font-extrabold">{{ $plan['price'] }}</b>/m.<span class="text-lg font-bold text-accent-content">$</span>
                         </span>
 
                         <div class="mt-5 flex items-center justify-center border-b border-line pb-[50px]">

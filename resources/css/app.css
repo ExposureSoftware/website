@@ -5,8 +5,8 @@
 @source '../../vendor/livewire/flux/stubs/**/*.blade.php';
 
 /*
- * Design tokens carried over from the original Bootstrap template
- * (resources/scss/_variables.scss plus the navy overrides in app.less).
+ * Design tokens. The layout values (breakpoints, container) still come from
+ * the original Bootstrap template; the colors come from the logo.
  */
 @theme {
     --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
@@ -90,12 +90,13 @@
     --color-steel-900: #25394b;
     --color-steel-950: #111f2d;
 
-    --color-page: #f8fafc;
-    --color-ink: #222222;
-    --color-heading: #404040;
-    --color-body: #798795;
-    --color-line: #dedede4f;
-    --color-soft: #f6f6f6;
+    /* Roles the markup uses, mapped onto the brand palette. */
+    --color-page: var(--color-steel-50);
+    --color-ink: var(--color-navy-950);
+    --color-heading: var(--color-navy-900);
+    --color-body: var(--color-steel-700);
+    --color-line: var(--color-steel-200);
+    --color-soft: var(--color-steel-100);
 
     --color-brand-sky: #4bb3f9;
     --color-brand-rose: #f23559;
@@ -103,14 +104,17 @@
     --color-brand-green: #63b85f;
     --color-brand-star: #ffa800;
 
-    /* Flux reads its accent from these. */
-    --color-accent: navy;
-    --color-accent-content: navy;
+    /*
+     * Flux reads its accent from these: accent fills buttons and badges,
+     * accent-content colors text and icons that need to stand out from ink.
+     */
+    --color-accent: var(--color-navy-950);
+    --color-accent-content: var(--color-azure-600);
     --color-accent-foreground: #ffffff;
 
-    --shadow-soft: 0 20px 50px 0 rgb(0 0 0 / 0.05);
-    --shadow-card: 0 0 30px 0 rgb(0 0 0 / 0.1);
-    --shadow-float: 0 30px 70px 0 rgb(0 0 0 / 0.07);
+    --shadow-soft: 0 20px 50px 0 rgb(11 26 46 / 0.06);
+    --shadow-card: 0 0 30px 0 rgb(11 26 46 / 0.1);
+    --shadow-float: 0 30px 70px 0 rgb(11 26 46 / 0.08);
 
     --animate-spin-slow: spin 1.2s linear infinite;
 }

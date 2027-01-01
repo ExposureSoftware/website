@@ -20,14 +20,14 @@
                     </a>
                     <div class="pt-[25px]">
                         <h4>
-                            <a href="#" class="text-xl font-semibold text-ink transition-colors duration-300 hover:text-accent md:max-lg:text-2xl xl:text-2xl">
+                            <a href="#" class="text-xl font-semibold text-ink transition-colors duration-300 hover:text-accent-content md:max-lg:text-2xl xl:text-2xl">
                                 Nulla eget urna at tortor turpi feugiat tristique in sit.
                             </a>
                         </h4>
                         <div class="flex items-center pt-5">
                             <img src="{{ asset('assets/images/'.$post['avatar']) }}" alt="" class="w-[65px] rounded-full">
                             <div class="pl-5">
-                                <h6 class="text-sm font-normal text-accent!">Posted by</h6>
+                                <h6 class="text-sm font-normal text-accent-content!">Posted by</h6>
                                 <p class="mt-[5px] text-base font-semibold">{{ $post['author'] }}</p>
                             </div>
                         </div>
