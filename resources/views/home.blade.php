@@ -14,6 +14,8 @@
     <link rel="shortcut icon" href="https://exposuresoftware.s3.amazonaws.com/images/logo.svg" type="image/svg">
 
     <link rel="stylesheet" href="/css/all.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/app.css">
 
     <script src="{{ asset('js/prereqs.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>

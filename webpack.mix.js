@@ -28,9 +28,9 @@ mix.js('resources/js/app.js', 'public/js').vue()
         'resources/css/magnific-popup.css',
         'resources/css/bootstrap.min.css',
         'resources/css/default.css',
-        'public/css/style.css',
-        'public/css/app.css',
     ], 'public/css/all.css');
+// style.css and app.css are built above and linked separately after all.css
+// (see home.blade.php). Concatenating them here raced their compilation.
 
 if (mix.inProduction()) {
     mix.version();

@@ -19,6 +19,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(AppServiceProvider::HOME);
 
         $middleware->throttleApi();
+
+        // The ingress controller terminates TLS; trust its X-Forwarded-* headers
+        // so generated URLs use https.
+        $middleware->trustProxies(at: '10.0.0.0/16');
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
