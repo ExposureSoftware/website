@@ -24,8 +24,8 @@
 
     <div
         class="relative mx-auto flex w-full items-center pt-[50px] sm:w-[540px] md:w-[720px] lg:absolute lg:top-0 lg:right-0 lg:h-full lg:w-[47%] lg:pt-0"
-        data-reveal="fade-right-big"
-        style="--reveal-delay: 1.1s"
+        data-reveal="fade-left"
+        style="--reveal-delay: 0.4s"
     >
         <img src="{{ asset('assets/images/hero-image.png') }}" alt="" class="w-full lg:w-auto">
     </div>

@@ -160,7 +160,7 @@
 
 /*
  * Scroll-triggered entrance animations (replaces WOW.js + animate.css).
- * Elements with data-reveal="fade-up|fade|fade-up-big|fade-right-big" start
+ * Elements with data-reveal="fade-up|fade|fade-up-big|fade-left" start
  * hidden and animate in once resources/js/app.js marks them visible.
  */
 @layer components {
@@ -174,7 +174,7 @@
     [data-reveal].is-revealed { animation-name: reveal-fade; }
     [data-reveal='fade-up'].is-revealed { animation-name: reveal-fade-up; }
     [data-reveal='fade-up-big'].is-revealed { animation-name: reveal-fade-up-big; }
-    [data-reveal='fade-right-big'].is-revealed { animation-name: reveal-fade-right-big; }
+    [data-reveal='fade-left'].is-revealed { animation-name: reveal-fade-left; }
 
     @media (prefers-reduced-motion: reduce) {
         [data-reveal] {
@@ -199,7 +199,7 @@
     to { opacity: 1; transform: none; }
 }
 
-@keyframes reveal-fade-right-big {
-    from { opacity: 0; transform: translate3d(2000px, 0, 0); }
+@keyframes reveal-fade-left {
+    from { opacity: 0; transform: translate3d(40px, 0, 0); }
     to { opacity: 1; transform: none; }
 }
