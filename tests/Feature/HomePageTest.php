@@ -149,3 +149,27 @@ test('why us gives three real reasons and a way to get in touch', function (): v
 
     expect($html)->toMatch('/id="why-us".*?<a[^>]+href="#contact"[^>]*>.*?Start a project/s');
 });
+
+test('services lists the four web development offerings as tabs', function (): void {
+    $html = $this->get('/')
+        ->assertOk()
+        ->assertSeeInOrder(['What We Do', 'Web development,', 'Websites', 'Web Applications', 'Upgrades &amp; Rescue', 'Hosting &amp; Support'], false)
+        ->assertDontSee('Agency Skill')
+        ->assertDontSee('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec est arcu.')
+        ->getContent();
+
+    foreach (['websites', 'applications', 'upgrades', 'hosting'] as $key) {
+        expect($html)
+            ->toContain("id=\"{$key}-tab\"")
+            ->toMatch("/id=\"{$key}\"\\s+role=\"tabpanel\"/");
+    }
+});
+
+test('each service says what it includes', function (): void {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('Built to be found in local search')
+        ->assertSee('Planned with you before any code is written')
+        ->assertSee('An outside review of your code and infrastructure')
+        ->assertSee('Monitoring, backups and security updates');
+});
