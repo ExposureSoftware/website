@@ -89,3 +89,19 @@ test('only configured social profiles are linked', function (): void {
         ->assertDontSee('aria-label="Instagram"', false)
         ->assertDontSee('aria-label="X"', false);
 });
+
+test('the hero says who we serve and where', function (): void {
+    $this->get('/')
+        ->assertOk()
+        ->assertSeeInOrder(['Central Florida Web Development', 'from first idea to', 'from Tampa to Orlando']);
+});
+
+test('the hero offers calls to action instead of a sign-up field', function (): void {
+    $html = $this->get('/')->assertOk()->getContent();
+
+    expect($html)
+        ->not->toContain('id="hero-email"')
+        ->not->toContain('Sign Up')
+        ->toMatch('/<a[^>]+href="#contact"[^>]*>.*?Start a project/s')
+        ->toMatch('/<a[^>]+href="#services"[^>]*>.*?What we do/s');
+});
