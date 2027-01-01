@@ -33,7 +33,7 @@
                             :aria-selected="(tab === '{{ $key }}').toString()"
                             @click="tab = '{{ $key }}'"
                             class="relative flex w-full items-center border-b-2 border-line px-[15px] py-[17px] text-left text-body transition-colors duration-300 before:absolute before:-bottom-0.5 before:left-0 before:h-0.5 before:w-full before:bg-accent before:opacity-0 before:transition-opacity before:duration-300 sm:border-b-0 sm:px-2.5 md:px-[15px] lg:px-[30px]"
-                            :class="tab === '{{ $key }}' && 'text-accent! before:opacity-100'"
+                            :class="tab === '{{ $key }}' && 'text-accent-content! before:opacity-100'"
                         >
                             <flux:icon :icon="$tab['icon']" variant="outline" class="size-[34px] shrink-0 stroke-1 sm:size-7 md:size-10 lg:size-[50px]" />
                             <span class="pl-[15px] text-sm font-medium sm:pl-2.5 md:pl-[15px]">{!! $tab['label'] !!}</span>
@@ -74,12 +74,12 @@
                         >
                             <div class="relative size-[100px] shrink-0">
                                 <svg viewBox="0 0 100 100" class="size-full -rotate-90" aria-hidden="true">
-                                    <circle cx="50" cy="50" r="48.5" fill="none" stroke="#f0f0f0" stroke-width="3" />
+                                    <circle cx="50" cy="50" r="48.5" fill="none" stroke-width="3" class="stroke-soft" />
                                     <circle
-                                        cx="50" cy="50" r="48.5" fill="none" stroke="navy" stroke-width="3"
+                                        cx="50" cy="50" r="48.5" fill="none" stroke-width="3"
                                         stroke-dasharray="{{ $circumference }}"
                                         stroke-dashoffset="{{ $circumference }}"
-                                        class="transition-[stroke-dashoffset] duration-1000 ease-out"
+                                        class="stroke-accent-content transition-[stroke-dashoffset] duration-1000 ease-out"
                                         :style="shown ? { strokeDashoffset: {{ round($circumference * (1 - $tab['percent'] / 100), 2) }} } : {}"
                                     />
                                 </svg>

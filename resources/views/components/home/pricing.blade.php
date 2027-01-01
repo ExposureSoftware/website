@@ -1,8 +1,8 @@
 @php
     $plans = [
-        ['name' => 'Basic', 'price' => 50, 'badge' => '20% Off', 'badgeColor' => 'bg-brand-sky!', 'featured' => false, 'delay' => '0.3s'],
-        ['name' => 'Standard', 'price' => 69, 'badge' => 'Special', 'badgeColor' => 'bg-brand-coral!', 'featured' => true, 'delay' => '0.6s'],
-        ['name' => 'Premium', 'price' => 99, 'badge' => 'New', 'badgeColor' => 'bg-brand-green!', 'featured' => false, 'delay' => '0.9s'],
+        ['name' => 'Basic', 'price' => 50, 'badge' => '20% Off', 'badgeColor' => 'bg-azure-600!', 'featured' => false, 'delay' => '0.3s'],
+        ['name' => 'Standard', 'price' => 69, 'badge' => 'Special', 'badgeColor' => 'bg-violet-700!', 'featured' => true, 'delay' => '0.6s'],
+        ['name' => 'Premium', 'price' => 99, 'badge' => 'New', 'badgeColor' => 'bg-cyan-700!', 'featured' => false, 'delay' => '0.9s'],
     ];
 @endphp
 
@@ -24,7 +24,7 @@
                         style="--reveal-delay: {{ $plan['delay'] }}"
                     >
                         <span class="text-[42px] text-ink">
-                            <b class="font-extrabold">{{ $plan['price'] }}</b>/m.<span class="text-lg font-bold text-accent">$</span>
+                            <b class="font-extrabold">{{ $plan['price'] }}</b>/m.<span class="text-lg font-bold text-accent-content">$</span>
                         </span>
 
                         <div class="mt-5 flex items-center justify-center border-b border-line pb-[50px]">

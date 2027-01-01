@@ -37,7 +37,7 @@
 
                 <ul class="flex gap-[3px] pt-2.5" aria-hidden="true">
                     @foreach ([40, 15, 10, 5] as $width)
-                        <li class="h-[5px] rounded-full bg-[rgb(54_144_241/0.3)]" style="width: {{ $width }}px"></li>
+                        <li class="h-[5px] rounded-full bg-cyan-300/40" style="width: {{ $width }}px"></li>
                     @endforeach
                 </ul>
 
@@ -59,7 +59,7 @@
 
             <div class="w-full lg:w-6/12">
                 <div class="relative mt-[50px] max-w-[500px] rounded-[50px] bg-soft pt-[50px] shadow-float" data-reveal="fade" style="--reveal-delay: 0.6s">
-                    <svg class="absolute top-2.5 left-[15px] size-[110px] rotate-180 fill-accent opacity-10" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg class="absolute top-2.5 left-[15px] size-[110px] rotate-180 fill-accent-content opacity-10" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                     </svg>
 
@@ -77,12 +77,12 @@
                                         <div class="flex items-center">
                                             <img src="{{ asset('assets/images/'.$testimonial['image']) }}" alt="" class="rounded-full">
                                             <div class="pl-[30px]">
-                                                <h5 class="text-base font-bold text-accent!">{{ $testimonial['name'] }}</h5>
+                                                <h5 class="text-base font-bold text-accent-content!">{{ $testimonial['name'] }}</h5>
                                                 <span class="mt-[5px] inline-block text-sm text-body">{{ $testimonial['role'] }}</span>
                                             </div>
                                         </div>
                                         <div class="pt-[15px] pl-[100px] sm:pl-0 md:pt-0">
-                                            <div class="flex text-accent" aria-label="5 out of 5 stars">
+                                            <div class="flex text-accent-content" aria-label="5 out of 5 stars">
                                                 @for ($i = 0; $i < 5; $i++)
                                                     <flux:icon.star variant="outline" class="size-3.5" />
                                                 @endfor

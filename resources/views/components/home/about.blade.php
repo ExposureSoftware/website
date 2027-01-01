@@ -1,7 +1,7 @@
 <section id="about" class="pt-[115px]">
     <div class="site-container">
         <div class="mx-auto text-center lg:w-9/12" data-reveal="fade-up" style="--reveal-delay: 0.3s">
-            <h6 class="text-base font-normal tracking-[5px] uppercase text-accent md:text-lg">Welcome</h6>
+            <h6 class="text-base font-normal tracking-[5px] uppercase text-accent-content md:text-lg">Welcome</h6>
             <h3 class="pt-2.5 text-2xl font-normal md:text-[32px]">
                 <span class="font-bold">Our 10 years working experience to</span> take care of your business goal.
             </h3>
