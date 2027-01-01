@@ -105,3 +105,20 @@ test('the hero offers calls to action instead of a sign-up field', function (): 
         ->toMatch('/<a[^>]+href="#contact"[^>]*>.*?Start a project/s')
         ->toMatch('/<a[^>]+href="#services"[^>]*>.*?What we do/s');
 });
+
+test('the page title and description come from the site config', function (): void {
+    config([
+        'site.title' => 'Example Title | Somewhere',
+        'site.description' => 'An example description for search results.',
+    ]);
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('<title>Example Title | Somewhere</title>', false)
+        ->assertSee('<meta name="description" content="An example description for search results.">', false);
+});
+
+test('the default title and description fit in search results', function (): void {
+    expect(mb_strlen((string) config('site.title')))->toBeLessThanOrEqual(60)
+        ->and(mb_strlen((string) config('site.description')))->toBeLessThanOrEqual(160);
+});
