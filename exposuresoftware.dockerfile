@@ -1,4 +1,19 @@
-# Stage 1: Build frontend assets
+# Stage 1: Install Composer dependencies
+FROM composer:latest AS composer-builder
+
+WORKDIR /app
+
+# Copy composer files for better layer caching
+COPY composer.json composer.lock ./
+
+# Install dependencies (no dev dependencies for production)
+RUN composer install \
+    --no-scripts \
+    --no-interaction \
+    --prefer-dist \
+    --optimize-autoloader
+
+# Stage 2: Build frontend assets
 # IMPORTANT: Keep this Node version in sync with .nvmrc for local development
 FROM node:24-alpine AS node-builder
 
@@ -13,23 +28,11 @@ RUN npm ci --production=false
 # Copy source files needed for build
 COPY . .
 
+# The stylesheet imports Flux's CSS and scans its Blade stubs from vendor/
+COPY --from=composer-builder /app/vendor ./vendor
+
 # Build production assets
-RUN npm run prod
-
-# Stage 2: Install Composer dependencies
-FROM composer:latest AS composer-builder
-
-WORKDIR /app
-
-# Copy composer files for better layer caching
-COPY composer.json composer.lock ./
-
-# Install dependencies (no dev dependencies for production)
-RUN composer install \
-    --no-scripts \
-    --no-interaction \
-    --prefer-dist \
-    --optimize-autoloader
+RUN npm run build
 
 # Stage 3: Final application image
 FROM 635943190281.dkr.ecr.us-east-1.amazonaws.com/laravel-base:8.5

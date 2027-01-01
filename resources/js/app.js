@@ -1,37 +1,28 @@
-
-/**
- * First we will load all of this project's JavaScript dependencies which
- * includes Vue and other libraries. It is a great starting point when
- * building robust, powerful web applications using Vue and Laravel.
+/*
+ * Livewire ships Alpine (with the intersect plugin), so the interactive bits
+ * live inline in the Blade views. This file only handles the scroll-triggered
+ * entrance animations, which apply to plain markup across the page.
  */
 
-require('./bootstrap');
+const reveal = (root = document) => {
+    const targets = root.querySelectorAll('[data-reveal]:not(.is-revealed)');
 
-import Vue from 'vue';
+    if (!('IntersectionObserver' in window)) {
+        targets.forEach((el) => el.classList.add('is-revealed'));
+        return;
+    }
 
-/**
- * The following block of code may be used to automatically register your
- * Vue components. It will recursively scan this directory for the Vue
- * components and automatically register them with their "basename".
- *
- * Eg. ./components/Preloader.vue -> <example-component></example-component>
- */
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
 
-// const files = require.context('./', true, /\.vue$/i);
-// files.keys().map(key => Vue.component(key.split('/').pop().split('.')[0], files(key).default));
+    targets.forEach((el) => observer.observe(el));
+};
 
-Vue.component('spa', require('./components/Spa.vue').default);
-
-/**
- * Next, we will create a fresh Vue application instance and attach it to
- * the page. Then, you may begin adding components to this application
- * or customize the JavaScript scaffolding to fit your unique needs.
- */
-
-const app = new Vue({
-    el: '#app'
-});
-
-$(() => {
-    new WOW().init();
-})
+document.addEventListener('DOMContentLoaded', () => reveal());
+document.addEventListener('livewire:navigated', () => reveal());
