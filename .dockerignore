@@ -7,9 +7,6 @@
 !.env.example
 exposure.env
 exposure.conf
-appspec.yml
-buildspec.yml
-codeDeploy
 docker-compose.yml
 node_modules
 vendor
