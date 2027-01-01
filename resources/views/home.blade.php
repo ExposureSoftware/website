@@ -5,6 +5,7 @@
         <x-home.hero />
         <x-home.about />
         <x-home.services />
+        <x-home.why-us />
 
         @if (config('site.sections.portfolio'))
             <x-home.gallery />
