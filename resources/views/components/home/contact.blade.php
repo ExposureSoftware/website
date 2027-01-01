@@ -3,8 +3,8 @@
 
     $details = array_values(array_filter([
         $contact['location'] ? ['icon' => 'map-pin', 'color' => 'bg-ink', 'text' => $contact['location'], 'href' => null] : null,
-        $contact['email'] ? ['icon' => 'envelope', 'color' => 'bg-brand-rose', 'text' => $contact['email'], 'href' => 'mailto:'.$contact['email']] : null,
-        $contact['phone'] ? ['icon' => 'phone', 'color' => 'bg-brand-sky', 'text' => $contact['phone'], 'href' => 'tel:'.preg_replace('/[^\d+]/', '', $contact['phone'])] : null,
+        $contact['email'] ? ['icon' => 'envelope', 'color' => 'bg-azure-600', 'text' => $contact['email'], 'href' => 'mailto:'.$contact['email']] : null,
+        $contact['phone'] ? ['icon' => 'phone', 'color' => 'bg-violet-700', 'text' => $contact['phone'], 'href' => 'tel:'.preg_replace('/[^\d+]/', '', $contact['phone'])] : null,
     ]));
 @endphp
 

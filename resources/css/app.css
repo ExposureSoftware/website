@@ -98,12 +98,6 @@
     --color-line: var(--color-steel-200);
     --color-soft: var(--color-steel-100);
 
-    --color-brand-sky: #4bb3f9;
-    --color-brand-rose: #f23559;
-    --color-brand-coral: #f14836;
-    --color-brand-green: #63b85f;
-    --color-brand-star: #ffa800;
-
     /*
      * Flux reads its accent from these: accent fills buttons and badges,
      * accent-content colors text and icons that need to stand out from ink.
