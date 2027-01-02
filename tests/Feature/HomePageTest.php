@@ -220,3 +220,11 @@ test('the footer carries the tagline, real links and the copyright', function ()
         ->not->toContain('Lorem')
         ->not->toContain('Business Consultancy');
 });
+
+test('content hidden for entrance animations reappears if scripts never start', function (): void {
+    $html = $this->get('/')->assertOk()->getContent();
+
+    expect($html)
+        ->toMatch("/<head>.*classList\\.add\\('reveal'\\).*classList\\.remove\\('reveal'\\).*<\\/head>/s")
+        ->not->toContain('data-reveal="fade-up-big"');
+});

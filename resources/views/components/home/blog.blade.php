@@ -14,7 +14,7 @@
 
         <div class="flex flex-wrap justify-center gap-x-[30px] lg:flex-nowrap">
             @foreach ($posts as $post)
-                <article class="mt-[30px] w-full sm:w-8/12 md:w-[calc(50%-15px)] lg:w-1/3" data-reveal="fade-up-big" style="--reveal-delay: {{ $post['delay'] }}">
+                <article class="mt-[30px] w-full sm:w-8/12 md:w-[calc(50%-15px)] lg:w-1/3" data-reveal="fade-up" style="--reveal-delay: {{ $post['delay'] }}">
                     <a href="#" class="block">
                         <img src="{{ asset('assets/images/'.$post['image']) }}" alt="" class="w-full">
                     </a>
