@@ -35,6 +35,15 @@
                     @endforeach
                 </ul>
             @endif
+
+            @if (config('site.booking_url'))
+                <div class="mt-[35px]" data-reveal="fade-up" style="--reveal-delay: 0.6s">
+                    <p class="mb-[15px] text-ink">Prefer to talk it through?</p>
+                    <x-main-btn :href="config('site.booking_url')" variant="outline" icon:trailing="arrow-up-right" target="_blank" rel="noopener">
+                        Book a 30-minute call<span class="sr-only"> (opens in a new tab)</span>
+                    </x-main-btn>
+                </div>
+            @endif
         </div>
 
         <div class="rounded-[7px] bg-white p-[25px] shadow-card sm:p-10 lg:col-span-7" data-reveal="fade-up" style="--reveal-delay: 0.5s">
