@@ -21,11 +21,12 @@ return [
 
     /*
     | Public contact details shown on the site. Anything left null is hidden.
+    | No street address or phone number is published for now.
     */
     'contact' => [
-        'email' => null,
+        'email' => 'contact@exposuresoftware.com',
         'phone' => null,
-        'location' => null,
+        'location' => 'Plant City, Florida · Serving Tampa to Orlando',
     ],
 
     /*
