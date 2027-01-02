@@ -25,7 +25,7 @@ return [
 
     /*
     | The business behind the site, described to search engines as structured
-    | data. Only the town is published, never a street address.
+    | data. Only the town and ZIP code are published, never a street address.
     */
     'business' => [
         'legal_name' => "{$name} LLC",
@@ -33,6 +33,7 @@ return [
         'founder' => 'Marshall Davis',
         'locality' => 'Plant City',
         'region' => 'FL',
+        'postal_code' => '33565',
         'country' => 'US',
         'area_served' => ['Central Florida', 'Tampa', 'Orlando'],
     ],

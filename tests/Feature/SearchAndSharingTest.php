@@ -44,6 +44,7 @@ test('the business is described as structured data', function (): void {
             '@type' => 'PostalAddress',
             'addressLocality' => 'Plant City',
             'addressRegion' => 'FL',
+            'postalCode' => '33565',
             'addressCountry' => 'US',
         ])
         ->and(array_column($data['areaServed'], 'name'))->toContain('Central Florida');
