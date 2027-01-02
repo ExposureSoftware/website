@@ -23,6 +23,7 @@ test('a valid message is emailed to the contact address', function (): void {
         ->call('send')
         ->assertHasNoErrors()
         ->assertSet('sent', true)
+        ->assertSeeHtml('role="status"')
         ->assertSee('Your message has been sent.')
         ->assertSet('name', '')
         ->assertSet('email', '')
@@ -38,6 +39,8 @@ test('all fields are required', function (): void {
     Livewire::test('contact-form')
         ->call('send')
         ->assertHasErrors(['name' => 'required', 'email' => 'required', 'message' => 'required'])
+        ->assertSeeHtml('role="alert"')
+        ->assertSeeHtml('text-red-700!')
         ->assertSet('sent', false);
 
     Mail::assertNothingSent();
