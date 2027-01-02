@@ -23,10 +23,10 @@
     </div>
 
     <div
-        class="relative mx-auto flex w-full items-center pt-[50px] sm:w-[540px] md:w-[720px] lg:absolute lg:top-0 lg:right-0 lg:h-full lg:w-[47%] lg:pt-0"
+        class="relative mx-auto w-full max-w-[600px] px-5 pt-[50px] lg:absolute lg:top-0 lg:right-0 lg:flex lg:h-full lg:w-[47%] lg:max-w-none lg:items-center lg:px-10 lg:pt-[60px]"
         data-reveal="fade-left"
         style="--reveal-delay: 0.4s"
     >
-        <img src="{{ asset('assets/images/hero-image.png') }}" alt="" class="w-full lg:w-auto">
+        <x-home.hero-art class="h-auto w-full max-w-[680px]" />
     </div>
 </div>
