@@ -3,6 +3,7 @@
 beforeEach(function (): void {
     config([
         'site.contact' => ['email' => null, 'phone' => null, 'location' => null],
+        'site.booking_url' => null,
         'site.social' => array_fill_keys(['LinkedIn', 'GitHub', 'X', 'Facebook', 'Instagram'], null),
     ]);
 });
@@ -192,4 +193,13 @@ test('the contact section invites a conversation with a plainly labelled form', 
         ->assertDontSee('Get In')
         ->assertDontSee('Enter Your')
         ->assertDontSee('Send Now');
+});
+
+test('a booking link is offered only when one is configured', function (): void {
+    $this->get('/')->assertDontSee('Book a 30-minute call');
+
+    config(['site.booking_url' => 'https://calendly.example.test/30min']);
+
+    expect($this->get('/')->assertOk()->getContent())
+        ->toMatch('/id="contact".*?<a[^>]+href="https:\/\/calendly\.example\.test\/30min"[^>]*target="_blank"[^>]*>.*?Book a 30-minute call.*?opens in a new tab/s');
 });

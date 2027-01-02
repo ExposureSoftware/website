@@ -30,6 +30,11 @@ return [
     ],
 
     /*
+    | Where visitors can book a call. Left null, the booking button is hidden.
+    */
+    'booking_url' => 'https://calendly.com/marshall-exposuresoftware/30min',
+
+    /*
     | Social profile URLs, keyed by network. Networks left null are hidden.
     */
     'social' => [
