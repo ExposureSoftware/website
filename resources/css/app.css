@@ -160,27 +160,34 @@
 
 /*
  * Scroll-triggered entrance animations (replaces WOW.js + animate.css).
- * Elements with data-reveal="fade-up|fade|fade-up-big|fade-left" start
- * hidden and animate in once resources/js/app.js marks them visible.
+ * Elements with data-reveal="fade|fade-up|fade-left" are only
+ * hidden once the <html> element has the "reveal" class, which an inline
+ * script in the head adds and takes away again if resources/js/app.js never
+ * starts. Without scripts, the content is simply visible.
  */
 @layer components {
-    [data-reveal] {
+    .reveal [data-reveal]:not(.is-revealed) {
         opacity: 0;
-        animation-duration: 1s;
-        animation-fill-mode: both;
-        animation-delay: var(--reveal-delay, 0s);
     }
 
-    [data-reveal].is-revealed { animation-name: reveal-fade; }
+    [data-reveal].is-revealed {
+        animation-name: reveal-fade;
+        animation-duration: 0.6s;
+        animation-timing-function: ease-out;
+        animation-fill-mode: both;
+        animation-delay: min(var(--reveal-delay, 0s), 0.4s);
+    }
+
     [data-reveal='fade-up'].is-revealed { animation-name: reveal-fade-up; }
-    [data-reveal='fade-up-big'].is-revealed { animation-name: reveal-fade-up-big; }
     [data-reveal='fade-left'].is-revealed { animation-name: reveal-fade-left; }
 
     @media (prefers-reduced-motion: reduce) {
-        [data-reveal] {
-            opacity: 1;
-            animation: none !important;
-        }
+        .reveal [data-reveal]:not(.is-revealed) { opacity: 1; }
+        [data-reveal].is-revealed { animation: none; }
+    }
+
+    @media print {
+        .reveal [data-reveal]:not(.is-revealed) { opacity: 1; }
     }
 }
 
@@ -190,12 +197,7 @@
 }
 
 @keyframes reveal-fade-up {
-    from { opacity: 0; transform: translate3d(0, 100%, 0); }
-    to { opacity: 1; transform: none; }
-}
-
-@keyframes reveal-fade-up-big {
-    from { opacity: 0; transform: translate3d(0, 2000px, 0); }
+    from { opacity: 0; transform: translate3d(0, 30px, 0); }
     to { opacity: 1; transform: none; }
 }
 

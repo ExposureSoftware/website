@@ -14,4 +14,10 @@
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link href="https://fonts.bunny.net/css?family=nunito:300,400,700,800&display=swap" rel="stylesheet">
 
+{{-- Hide [data-reveal] content for its entrance animation only while scripts run; app.js sets window.revealStarted. --}}
+<script>
+    document.documentElement.classList.add('reveal');
+    setTimeout(() => window.revealStarted || document.documentElement.classList.remove('reveal'), 3000);
+</script>
+
 @vite(['resources/css/app.css', 'resources/js/app.js'])
