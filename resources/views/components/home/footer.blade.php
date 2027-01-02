@@ -27,7 +27,7 @@
             <div class="sm:col-span-2 lg:col-span-5">
                 <a href="#home" class="inline-flex items-center gap-1.5 text-black">
                     <img class="h-10 w-10" src="{{ asset('assets/images/logo.png') }}" alt="" width="40" height="40">
-                    <span><b>Exposure</b> Software</span>
+                    <x-home.wordmark />
                 </a>
                 <p class="mt-[25px] mb-0 text-lg font-bold text-ink">{{ config('site.tagline') }}</p>
                 <p class="mt-2.5 mb-0 max-w-[420px] text-base">Websites and web applications for small and mid-sized businesses across Central Florida, from first idea to launch.</p>
@@ -74,6 +74,6 @@
             </div>
         </div>
 
-        <p class="mb-0 border-t border-line py-[25px] pr-[60px] text-sm xl:pr-0">&copy; 2020&ndash;{{ now()->year }} Exposure Software LLC. All rights reserved.</p>
+        <p class="mb-0 border-t border-line py-[25px] pr-[60px] text-sm xl:pr-0">&copy; {{ \Illuminate\Support\Carbon::parse(config('site.business.founding_date'))->year }}&ndash;{{ now()->year }} {{ config('site.business.legal_name') }}. All rights reserved.</p>
     </div>
 </footer>

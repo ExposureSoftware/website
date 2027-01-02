@@ -1,18 +1,21 @@
 <?php
 
+/*
+| The business name as shown to visitors, set once here and built into the
+| values below. Kept apart from app.name, which comes from the environment
+| and also prefixes shared cache keys.
+*/
+$name = 'Exposure Software';
+
 return [
 
-    /*
-    | The business name as shown to visitors. Kept apart from app.name, which
-    | comes from the environment and also prefixes shared cache keys.
-    */
-    'name' => 'Exposure Software',
+    'name' => $name,
 
     /*
     | Default page title and meta description, used by search results and
     | link previews. A page can pass its own to the site layout.
     */
-    'title' => 'Exposure Software | Web Development in Central Florida',
+    'title' => "{$name} | Web Development in Central Florida",
     'description' => 'Web development for small and mid-sized businesses across Central Florida, from Tampa to Orlando. Websites and web apps, from first idea to launch.',
 
     /*
@@ -25,7 +28,7 @@ return [
     | data. Only the town is published, never a street address.
     */
     'business' => [
-        'legal_name' => 'Exposure Software LLC',
+        'legal_name' => "{$name} LLC",
         'founding_date' => '2020-01-16',
         'founder' => 'Marshall Davis',
         'locality' => 'Plant City',
@@ -41,7 +44,7 @@ return [
         'path' => 'og-image.png',
         'width' => 1200,
         'height' => 630,
-        'alt' => 'Exposure Software: Big-agency experience, small-business attention. Web development in Central Florida.',
+        'alt' => "{$name}: Big-agency experience, small-business attention. Web development in Central Florida.",
     ],
 
     /*

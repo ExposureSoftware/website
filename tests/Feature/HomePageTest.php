@@ -245,3 +245,17 @@ test('headings form an outline with one h1 and no skipped levels', function (boo
         expect($level)->toBeLessThanOrEqual($levels[$index] + 1);
     }
 })->with(['default sections' => false, 'all sections enabled' => true]);
+
+test('the business name and legal name come from config', function (): void {
+    config([
+        'site.name' => 'Acme Widgets',
+        'site.business.legal_name' => 'Acme Widgets Inc.',
+        'site.business.founding_date' => '2011-05-01',
+    ]);
+
+    $html = $this->get('/')->assertOk()->getContent();
+
+    expect(substr_count($html, '<strong>Acme</strong> Widgets'))->toBe(2)
+        ->and($html)->toContain('<meta property="og:site_name" content="Acme Widgets">')
+        ->and($html)->toContain('&copy; 2011&ndash;'.now()->year.' Acme Widgets Inc.');
+});
