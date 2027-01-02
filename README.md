@@ -25,12 +25,12 @@ herd secure exposuresoftware
 
 The site is then served at <https://exposuresoftware.test>. Herd serves it automatically, so there's no server to start.
 
-A few `.env` settings matter locally:
+`.env.example` is set up for this. A few settings matter locally:
 
 | Setting | Local value | Why |
 |---|---|---|
-| `DB_CONNECTION` / `DB_DATABASE` | `sqlite` and the **absolute** path to `database/*.sqlite` | A relative SQLite path fails as soon as anything touches the database. |
-| `CACHE_STORE` | `database` (after `php artisan migrate`) or `file` | The contact form's rate limiter uses the cache. |
+| `DB_CONNECTION` / `DB_DATABASE` | `sqlite`, with `DB_DATABASE` unset (uses `database/database.sqlite`) or an **absolute** path | A relative SQLite path fails as soon as anything touches the database. |
+| `CACHE_STORE` | `file`, or `database` after `php artisan migrate` | The contact form's rate limiter uses the cache. |
 | `MAIL_MAILER` | `log` | Contact form messages are written to `storage/logs/laravel.log` instead of being sent. |
 | `MAIL_CONTACT_ADDRESS` | any address | Where contact form messages are delivered. Defaults to `MAIL_FROM_ADDRESS`. |
 
@@ -75,5 +75,5 @@ Every push to `master` triggers the **Build and Deploy** workflow. It builds the
 - [ ] **Portfolio section** (`sections.portfolio`): hidden. It still shows template project images and needs real case studies.
 - [ ] **Testimonials section** (`sections.testimonials`): hidden. It still has template quotes, avatars and partner logos, and needs real client testimonials.
 - [ ] **Blog section** (`sections.blog`): hidden. It still has template posts and needs real articles, or removal if there won't be a blog.
+- [ ] **Logo variants for dark mode**: the logo (`public/assets/images/logo.png`) has a dark navy outline and silhouette that get lost on the dark theme's navy page. Generate light-on-dark variants for the header and footer logo, and consider the favicon and app icons.
 - [ ] **Phone number**: add one to `config/site.php` once there's a business line.
-- [ ] **`.env.example`**: update its MySQL/Homestead and Mailtrap defaults to match the Herd and SQLite setup above.

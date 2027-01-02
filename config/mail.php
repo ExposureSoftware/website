@@ -12,10 +12,12 @@ return [
     ],
 
     /*
-    | Where messages from the site's contact form are delivered.
+    | Where messages from the site's contact form are delivered. A blank
+    | MAIL_CONTACT_ADDRESS falls back to the from address too, since env()
+    | returns an empty string rather than the default for "KEY=".
     */
     'contact' => [
-        'address' => env('MAIL_CONTACT_ADDRESS', env('MAIL_FROM_ADDRESS', 'hello@example.com')),
+        'address' => env('MAIL_CONTACT_ADDRESS') ?: env('MAIL_FROM_ADDRESS', 'hello@example.com'),
     ],
 
     'markdown' => [
