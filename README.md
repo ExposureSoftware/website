@@ -2,7 +2,7 @@
 
 The public website for [Exposure Software LLC](https://exposuresoftware.com), a web development consultancy in Plant City, Florida, serving Central Florida from Tampa to Orlando.
 
-It's a single-page Laravel site: hero, About, Services, Why Us, How We Work and Contact, with a working contact form, a booking link and structured data for search engines.
+It's a single-page Laravel site: hero, About, Services, Why Us, How We Work and Contact, with a working contact form, a booking link, light and dark themes, and structured data for search engines.
 
 ## Stack
 
@@ -43,7 +43,7 @@ Public content lives in config and Blade views. Environment variables are only f
 - **`config/site.php`** holds the business name, page title and description, tagline, public contact details, booking link, social profiles, structured data details, the share image, and the switches for the optional sections. Anything left `null` is hidden. The name is set once at the top and built into the other values.
 - **`resources/views/components/home/`** holds one Blade component per section (`hero`, `about`, `services`, `why-us`, `how-we-work`, `contact`, `footer`, and so on), assembled in `resources/views/home.blade.php`.
 - **`resources/views/components/⚡contact-form.blade.php`** is the Livewire contact form.
-- **`resources/css/app.css`** holds the design tokens: the brand palette (navy, cyan, azure, violet and steel scales sampled from the logo), role colors, shadows and the page container.
+- **`resources/css/app.css`** holds the design tokens: the brand palette (navy, cyan, azure, violet and steel scales sampled from the logo), role colors, shadows and the page container. Dark mode remaps the role colors (`page`, `surface`, `ink`, `heading`, `body`, `line`, `accent` and so on) under a `.dark` class, so markup written with roles works in both themes. Avoid hard-coded `bg-white` or `text-black`.
 - **`public/assets/images/`** holds site images. Favicons, app icons and `og-image.png` (the 1200×630 link preview image) are in `public/`.
 
 ## Quality Checks
@@ -75,7 +75,5 @@ Every push to `master` triggers the **Build and Deploy** workflow. It builds the
 - [ ] **Portfolio section** (`sections.portfolio`): hidden. It still shows template project images and needs real case studies.
 - [ ] **Testimonials section** (`sections.testimonials`): hidden. It still has template quotes, avatars and partner logos, and needs real client testimonials.
 - [ ] **Blog section** (`sections.blog`): hidden. It still has template posts and needs real articles, or removal if there won't be a blog.
-- [ ] **Dark mode**: follow the system setting by default, with a toggle to choose light or dark.
 - [ ] **Phone number**: add one to `config/site.php` once there's a business line.
-- [ ] **Verify link previews and structured data** in production with LinkedIn's Post Inspector and Google's Rich Results Test.
 - [ ] **`.env.example`**: update its MySQL/Homestead and Mailtrap defaults to match the Herd and SQLite setup above.
