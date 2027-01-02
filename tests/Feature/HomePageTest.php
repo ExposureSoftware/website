@@ -203,3 +203,20 @@ test('a booking link is offered only when one is configured', function (): void 
     expect($this->get('/')->assertOk()->getContent())
         ->toMatch('/id="contact".*?<a[^>]+href="https:\/\/calendly\.example\.test\/30min"[^>]*target="_blank"[^>]*>.*?Book a 30-minute call.*?opens in a new tab/s');
 });
+
+test('the footer carries the tagline, real links and the copyright', function (): void {
+    config(['site.tagline' => 'An example tagline.', 'site.booking_url' => 'https://calendly.example.test/30min']);
+
+    $footer = str($this->get('/')->assertOk()->getContent())->after('<footer')->before('</footer>');
+
+    expect((string) $footer)
+        ->toContain('An example tagline.')
+        ->toContain('href="#how-we-work"')
+        ->toContain('href="#contact"')
+        ->toContain('href="https://calendly.example.test/30min"')
+        ->toContain('Exposure Software LLC')
+        ->toContain((string) now()->year)
+        ->not->toContain('href="#"')
+        ->not->toContain('Lorem')
+        ->not->toContain('Business Consultancy');
+});
