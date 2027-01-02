@@ -26,6 +26,7 @@
             '@type' => 'PostalAddress',
             'addressLocality' => $business['locality'],
             'addressRegion' => $business['region'],
+            'postalCode' => $business['postal_code'],
             'addressCountry' => $business['country'],
         ],
         'areaServed' => array_map(fn (string $place): array => ['@type' => 'Place', 'name' => $place], $business['area_served']),
