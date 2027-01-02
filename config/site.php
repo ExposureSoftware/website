@@ -21,6 +21,20 @@ return [
     'tagline' => 'Big-agency experience, small-business attention.',
 
     /*
+    | The business behind the site, described to search engines as structured
+    | data. Only the town is published, never a street address.
+    */
+    'business' => [
+        'legal_name' => 'Exposure Software LLC',
+        'founding_date' => '2020-01-16',
+        'founder' => 'Marshall Davis',
+        'locality' => 'Plant City',
+        'region' => 'FL',
+        'country' => 'US',
+        'area_served' => ['Central Florida', 'Tampa', 'Orlando'],
+    ],
+
+    /*
     | The image shown when the site is shared on LinkedIn and elsewhere.
     */
     'share_image' => [

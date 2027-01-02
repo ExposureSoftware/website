@@ -19,3 +19,40 @@ test('the share image exists at the size the tags declare', function (): void {
     expect($size)->not->toBeFalse()
         ->and([$size[0], $size[1]])->toBe([config('site.share_image.width'), config('site.share_image.height')]);
 });
+
+test('the business is described as structured data', function (): void {
+    config([
+        'site.contact' => ['email' => 'hello@example.test', 'phone' => null, 'location' => 'Somewhere'],
+        'site.social' => ['LinkedIn' => 'https://www.linkedin.com/company/example', 'GitHub' => null],
+    ]);
+
+    preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $this->get('/')->assertOk()->getContent(), $match);
+    $data = json_decode($match[1] ?? '', true, flags: JSON_THROW_ON_ERROR);
+
+    expect($data)
+        ->toMatchArray([
+            '@context' => 'https://schema.org',
+            '@type' => 'ProfessionalService',
+            'name' => 'Exposure Software',
+            'legalName' => 'Exposure Software LLC',
+            'foundingDate' => '2020-01-16',
+            'email' => 'hello@example.test',
+            'sameAs' => ['https://www.linkedin.com/company/example'],
+        ])
+        ->not->toHaveKey('telephone')
+        ->and($data['address'])->toBe([
+            '@type' => 'PostalAddress',
+            'addressLocality' => 'Plant City',
+            'addressRegion' => 'FL',
+            'addressCountry' => 'US',
+        ])
+        ->and(array_column($data['areaServed'], 'name'))->toContain('Central Florida');
+});
+
+test('config values cannot break out of the structured data script', function (): void {
+    config(['site.tagline' => '</script><script>alert(1)</script>']);
+
+    $html = $this->get('/')->assertOk()->getContent();
+
+    expect($html)->not->toContain('</script><script>alert(1)');
+});

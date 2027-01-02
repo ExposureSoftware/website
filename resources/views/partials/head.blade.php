@@ -19,6 +19,8 @@
 <meta property="og:image:alt" content="{{ config('site.share_image.alt') }}">
 <meta name="twitter:card" content="summary_large_image">
 
+@include('partials.structured-data')
+
 <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="32x32">
 <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 <link rel="manifest" href="{{ asset('site.webmanifest') }}">
