@@ -4,6 +4,22 @@
 
 <title>{{ $title ?? config('site.title') }}</title>
 <meta name="description" content="{{ $description ?? config('site.description') }}">
+<link rel="canonical" href="{{ url()->current() }}">
+
+{{-- Link previews on LinkedIn, Facebook, Slack, iMessage and X. --}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ config('site.name') }}">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="{{ url()->current() }}">
+<meta property="og:title" content="{{ $title ?? config('site.title') }}">
+<meta property="og:description" content="{{ $description ?? config('site.description') }}">
+<meta property="og:image" content="{{ asset(config('site.share_image.path')) }}">
+<meta property="og:image:width" content="{{ config('site.share_image.width') }}">
+<meta property="og:image:height" content="{{ config('site.share_image.height') }}">
+<meta property="og:image:alt" content="{{ config('site.share_image.alt') }}">
+<meta name="twitter:card" content="summary_large_image">
+
+@include('partials.structured-data')
 
 <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="32x32">
 <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
