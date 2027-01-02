@@ -10,6 +10,11 @@ return [
     'description' => 'Web development for small and mid-sized businesses across Central Florida, from Tampa to Orlando. Websites and web apps, from first idea to launch.',
 
     /*
+    | The site's tagline, used wherever the brand needs a one-line summary.
+    */
+    'tagline' => 'Big-agency experience, small-business attention.',
+
+    /*
     | Home page sections that can be turned off until they have real content.
     | A disabled section is neither rendered nor linked from the navigation.
     */

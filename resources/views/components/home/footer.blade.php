@@ -1,10 +1,10 @@
 @php
-    $columns = [
-        'Services' => ['Business Consultancy', 'Digital Marketing', 'Market Analysis', 'Web Development'],
-        'About Us' => ['Overview', 'Why us', 'Awards & Recognitions', 'Team'],
-    ];
+    /** @var array<string, string> $explore Sections of the page, keyed by anchor. */
+    $explore = ['about' => 'About Us', 'services' => 'What We Do', 'why-us' => 'Why Us', 'how-we-work' => 'How We Work'];
 
     $contact = config('site.contact');
+    $booking = config('site.booking_url');
+    $link = 'text-base text-body underline-offset-4 transition-colors duration-300 hover:text-ink hover:underline';
 
     // Simple Icons paths (CC0), drawn on a 24px grid.
     $icons = [
@@ -23,54 +23,57 @@
 
 <footer id="footer" class="bg-cover bg-center bg-no-repeat" style="background-image: url('{{ asset('assets/images/footer-bg.jpg') }}')">
     <div class="site-container">
-        <div class="grid gap-x-[30px] pt-[30px] pb-[70px] sm:grid-cols-2 lg:grid-cols-4">
-            <div class="pt-10 sm:order-1">
+        <div class="grid gap-x-[30px] gap-y-10 pt-[70px] pb-[50px] sm:grid-cols-2 lg:grid-cols-12">
+            <div class="sm:col-span-2 lg:col-span-5">
                 <a href="#home" class="inline-flex items-center gap-1.5 text-black">
                     <img class="h-10 w-10" src="{{ asset('assets/images/logo.png') }}" alt="" width="40" height="40">
-                    Exposure Software
+                    <span><b>Exposure</b> Software</span>
                 </a>
-                <p class="pt-[25px] text-base">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Repellendus, repudiandae! Totam, nemo sed? Provident.</p>
-                <p class="pt-[25px] text-base">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Repellendus</p>
-            </div>
+                <p class="mt-[25px] mb-0 text-lg font-bold text-ink">{{ config('site.tagline') }}</p>
+                <p class="mt-2.5 mb-0 max-w-[420px] text-base">Websites and web applications for small and mid-sized businesses across Central Florida, from first idea to launch.</p>
 
-            @foreach ($columns as $title => $links)
-                <div @class(['pt-10', 'sm:order-3 lg:order-2' => $loop->first, 'sm:order-4 lg:order-3' => $loop->last])>
-                    <h5 class="text-lg font-black text-ink! uppercase">{{ $title }}</h5>
-                    <ul>
-                        @foreach ($links as $link)
-                            <li class="mt-[25px]"><a href="#" class="text-base text-body transition-colors duration-300 hover:text-ink">{{ $link }}</a></li>
+                @if ($social->isNotEmpty())
+                    <ul class="mt-5 -ml-2.5 flex gap-2">
+                        @foreach ($social as $name => $profile)
+                            <li>
+                                <a href="{{ $profile['url'] }}" class="flex size-11 items-center justify-center rounded-full text-body transition-colors duration-300 hover:text-accent-content" aria-label="{{ $name }}" rel="me noopener" target="_blank">
+                                    <svg class="size-[22px] fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $profile['path'] }}" /></svg>
+                                </a>
+                            </li>
                         @endforeach
                     </ul>
-                </div>
-            @endforeach
+                @endif
+            </div>
 
-            <div class="pt-10 sm:order-2 lg:order-4">
-                <h5 class="text-lg font-black text-ink! uppercase">Contact Info</h5>
-                <div class="pt-2.5">
-                    @if ($contact['location'])
-                        <p class="pt-[15px] text-base">{{ $contact['location'] }}</p>
-                    @endif
+            <nav class="lg:col-span-3" aria-labelledby="footer-explore">
+                <h2 id="footer-explore" class="text-lg font-black text-ink uppercase">Explore</h2>
+                <ul class="mt-2.5">
+                    @foreach ($explore as $anchor => $label)
+                        <li class="pt-[15px]"><a href="#{{ $anchor }}" class="{{ $link }}">{{ $label }}</a></li>
+                    @endforeach
+                </ul>
+            </nav>
+
+            <div class="lg:col-span-4">
+                <h2 class="text-lg font-black text-ink uppercase">Get in Touch</h2>
+                <ul class="mt-2.5">
                     @if ($contact['email'])
-                        <p class="pt-[15px] text-base"><a href="mailto:{{ $contact['email'] }}" class="transition-colors duration-300 hover:text-ink">{{ $contact['email'] }}</a></p>
+                        <li class="pt-[15px]"><a href="mailto:{{ $contact['email'] }}" class="{{ $link }} break-all">{{ $contact['email'] }}</a></li>
                     @endif
                     @if ($contact['phone'])
-                        <p class="pt-[15px] text-base"><a href="tel:{{ preg_replace('/[^\d+]/', '', $contact['phone']) }}" class="transition-colors duration-300 hover:text-ink">{{ $contact['phone'] }}</a></p>
+                        <li class="pt-[15px]"><a href="tel:{{ preg_replace('/[^\d+]/', '', $contact['phone']) }}" class="{{ $link }}">{{ $contact['phone'] }}</a></li>
                     @endif
-                    <p class="pt-[15px] text-base"><a href="#contact" class="transition-colors duration-300 hover:text-ink">Send us a message</a></p>
-
-                    @if ($social->isNotEmpty())
-                        <ul class="mt-10 flex gap-[26px]">
-                            @foreach ($social as $name => $profile)
-                                <li>
-                                    <a href="{{ $profile['url'] }}" class="text-body transition-colors duration-300 hover:text-accent-content" aria-label="{{ $name }}" rel="me noopener" target="_blank">
-                                        <svg class="size-[22px] fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $profile['path'] }}" /></svg>
-                                    </a>
-                                </li>
-                            @endforeach
-                        </ul>
+                    <li class="pt-[15px]"><a href="#contact" class="{{ $link }}">Send us a message</a></li>
+                    @if ($booking)
+                        <li class="pt-[15px]"><a href="{{ $booking }}" class="{{ $link }}" target="_blank" rel="noopener">Book a 30-minute call<span class="sr-only"> (opens in a new tab)</span></a></li>
                     @endif
-                </div>
+                    @if ($contact['location'])
+                        <li class="pt-[15px] text-base">{{ $contact['location'] }}</li>
+                    @endif
+                </ul>
             </div>
         </div>
+
+        <p class="mb-0 border-t border-line py-[25px] pr-[60px] text-sm xl:pr-0">&copy; 2020&ndash;{{ now()->year }} Exposure Software LLC. All rights reserved.</p>
     </div>
 </footer>
