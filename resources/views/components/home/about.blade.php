@@ -21,25 +21,42 @@
             </h2>
         </div>
 
-        <div class="mt-[60px] text-center" data-reveal="fade" style="--reveal-delay: 0.5s">
-            <img src="{{ asset('assets/images/about.png') }}" alt="" class="inline-block max-w-full">
+        <div class="grid items-center gap-x-[50px] gap-y-10 pt-[50px] lg:grid-cols-12">
+            <figure class="mx-auto w-[220px] sm:w-[260px] lg:col-span-4 lg:w-full lg:max-w-[300px]" data-reveal="fade" style="--reveal-delay: 0.4s">
+                <div class="rounded-full bg-linear-to-br from-cyan-300 via-azure-600 to-violet-700 p-1.5 shadow-card">
+                    <img
+                        src="{{ asset('assets/images/marshall-davis.jpg') }}"
+                        alt="Portrait of Marshall Davis"
+                        width="720"
+                        height="720"
+                        loading="lazy"
+                        class="aspect-square w-full rounded-full border-4 border-white object-cover"
+                    >
+                </div>
+                <figcaption class="mt-5 text-center">
+                    <span class="block text-lg font-bold text-ink">Marshall Davis</span>
+                    <span class="text-sm">Founder</span>
+                </figcaption>
+            </figure>
+
+            <div class="lg:col-span-8">
+                <p data-reveal="fade-up" style="--reveal-delay: 0.4s">
+                    Exposure Software is a web development company based in Plant City, right between Tampa and Orlando.
+                    It was founded in 2020 by Marshall Davis, who brings more than 25 years of professional experience to every
+                    project, including the last decade building and running web applications in PHP and Laravel.
+                </p>
+
+                <p class="mb-0" data-reveal="fade-up" style="--reveal-delay: 0.5s">
+                    That decade took him through a Tampa software agency, lead engineering roles, and a staff engineer and
+                    engineering manager position at a fast-growing sports-technology company: leading development teams,
+                    moving products between cloud providers, automating testing and deployment, and keeping long-running
+                    applications upgraded and healthy. Exposure Software puts that experience to work directly for local
+                    businesses and new ventures.
+                </p>
+            </div>
         </div>
 
-        <div class="mx-auto pt-[45px] lg:w-10/12">
-            <p data-reveal="fade-up" style="--reveal-delay: 0.4s">
-                Exposure Software is a web development company based in Plant City, right between Tampa and Orlando.
-                It was founded in 2020 by Marshall Davis, who brings more than 25 years of professional experience to every
-                project, including the last decade building and running web applications in PHP and Laravel.
-            </p>
-
-            <p data-reveal="fade-up" style="--reveal-delay: 0.5s">
-                That decade took him through a Tampa software agency, lead engineering roles, and a staff engineer and
-                engineering manager position at a fast-growing sports-technology company: leading development teams,
-                moving products between cloud providers, automating testing and deployment, and keeping long-running
-                applications upgraded and healthy. Exposure Software puts that experience to work directly for local
-                businesses and new ventures.
-            </p>
-
+        <div class="mx-auto pt-[15px] lg:w-10/12">
             <dl class="grid gap-x-[30px] pt-[30px] sm:grid-cols-3">
                 @foreach ($facts as $fact)
                     <div class="mt-[30px] flex" data-reveal="fade-up" style="--reveal-delay: {{ 0.3 * $loop->iteration }}s">
