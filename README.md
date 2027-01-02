@@ -75,4 +75,5 @@ Every push to `master` triggers the **Build and Deploy** workflow. It builds the
 - [ ] **Portfolio section** (`sections.portfolio`): hidden. It still shows template project images and needs real case studies.
 - [ ] **Testimonials section** (`sections.testimonials`): hidden. It still has template quotes, avatars and partner logos, and needs real client testimonials.
 - [ ] **Blog section** (`sections.blog`): hidden. It still has template posts and needs real articles, or removal if there won't be a blog.
+- [ ] **Logo variants for dark mode**: the logo (`public/assets/images/logo.png`) has a dark navy outline and silhouette that get lost on the dark theme's navy page. Generate light-on-dark variants for the header and footer logo, and consider the favicon and app icons.
 - [ ] **Phone number**: add one to `config/site.php` once there's a business line.
