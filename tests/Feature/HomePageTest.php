@@ -184,3 +184,12 @@ test('how we work explains billing without publishing rates', function (): void 
         ->not->toContain('refund')
         ->toMatch('/support agreement.*?<a[^>]+href="#contact"/s');
 });
+
+test('the contact section invites a conversation with a plainly labelled form', function (): void {
+    $this->get('/')
+        ->assertOk()
+        ->assertSeeInOrder(['id="contact"', 'Contact', "Let's talk about", 'The first conversation and the estimate are free', '<form', 'Name', 'Email', 'Message', 'Send message'], false)
+        ->assertDontSee('Get In')
+        ->assertDontSee('Enter Your')
+        ->assertDontSee('Send Now');
+});

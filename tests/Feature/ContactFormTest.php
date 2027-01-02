@@ -23,6 +23,7 @@ test('a valid message is emailed to the contact address', function (): void {
         ->call('send')
         ->assertHasNoErrors()
         ->assertSet('sent', true)
+        ->assertSee('Your message has been sent.')
         ->assertSet('name', '')
         ->assertSet('email', '')
         ->assertSet('message', '');

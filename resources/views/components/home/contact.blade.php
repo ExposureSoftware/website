@@ -2,43 +2,42 @@
     $contact = config('site.contact');
 
     $details = array_values(array_filter([
-        $contact['location'] ? ['icon' => 'map-pin', 'color' => 'bg-ink', 'text' => $contact['location'], 'href' => null] : null,
         $contact['email'] ? ['icon' => 'envelope', 'color' => 'bg-azure-600', 'text' => $contact['email'], 'href' => 'mailto:'.$contact['email']] : null,
         $contact['phone'] ? ['icon' => 'phone', 'color' => 'bg-violet-700', 'text' => $contact['phone'], 'href' => 'tel:'.preg_replace('/[^\d+]/', '', $contact['phone'])] : null,
+        $contact['location'] ? ['icon' => 'map-pin', 'color' => 'bg-ink', 'text' => $contact['location'], 'href' => null] : null,
     ]));
 @endphp
 
 <section id="contact" class="py-[120px]">
-    <div class="site-container">
-        <x-home.section-title eyebrow="Our Contact" centered delay="0.3s" class="mx-auto pb-5 lg:w-4/12">
-            Get In <span>Touch.</span>
-        </x-home.section-title>
+    <div class="site-container grid gap-[50px] lg:grid-cols-12 lg:gap-[30px]">
+        <div class="lg:col-span-5">
+            <x-home.section-title eyebrow="Contact" delay="0.3s">
+                Let's talk about <span>your project.</span>
+            </x-home.section-title>
 
-        @if ($details)
-            <div class="grid gap-x-[30px] pt-[30px] md:grid-cols-2 lg:grid-cols-3">
-                @foreach ($details as $detail)
-                    <div class="mt-[30px] flex items-center" data-reveal="fade-up" style="--reveal-delay: {{ 0.3 * $loop->iteration }}s">
-                        <div class="flex size-[50px] shrink-0 items-center justify-center rounded-full text-white {{ $detail['color'] }}">
-                            <flux:icon :icon="$detail['icon']" class="size-6" />
-                        </div>
-                        <div class="pl-5">
+            <p class="mt-5 mb-0" data-reveal="fade-up" style="--reveal-delay: 0.4s">
+                Tell us what you're building, or what's getting in your way. The first conversation and the estimate are free, and you'll hear back from the person who'll do the work.
+            </p>
+
+            @if ($details)
+                <ul class="mt-[30px] space-y-5" data-reveal="fade-up" style="--reveal-delay: 0.5s">
+                    @foreach ($details as $detail)
+                        <li class="flex items-center gap-5">
+                            <span class="flex size-[50px] shrink-0 items-center justify-center rounded-full text-white {{ $detail['color'] }}">
+                                <flux:icon :icon="$detail['icon']" class="size-6" />
+                            </span>
                             @if ($detail['href'])
-                                <a href="{{ $detail['href'] }}" class="text-ink transition-colors duration-300 hover:text-accent-content">{{ $detail['text'] }}</a>
+                                <a href="{{ $detail['href'] }}" class="break-all text-ink underline-offset-4 transition-colors duration-300 hover:text-accent-content hover:underline">{{ $detail['text'] }}</a>
                             @else
-                                <p class="mb-0 text-ink">{{ $detail['text'] }}</p>
+                                <span class="text-ink">{{ $detail['text'] }}</span>
                             @endif
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        @endif
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+        </div>
 
-        <div class="pt-[115px]" data-reveal="fade-up-big" style="--reveal-delay: 0.5s">
-            <h4 class="pb-2.5 text-[26px] font-bold text-black md:text-[32px]">
-                <flux:icon.envelope class="mr-2 inline-block size-8 align-[-4px] text-accent-content" />
-                Leave <span class="font-normal">A Message.</span>
-            </h4>
-
+        <div class="rounded-[7px] bg-white p-[25px] shadow-card sm:p-10 lg:col-span-7" data-reveal="fade-up" style="--reveal-delay: 0.5s">
             <livewire:contact-form />
         </div>
     </div>
