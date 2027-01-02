@@ -19,15 +19,15 @@
                         <img src="{{ asset('assets/images/'.$post['image']) }}" alt="" class="w-full">
                     </a>
                     <div class="pt-[25px]">
-                        <h4>
+                        <h3>
                             <a href="#" class="text-xl font-semibold text-ink transition-colors duration-300 hover:text-accent-content md:max-lg:text-2xl xl:text-2xl">
                                 Nulla eget urna at tortor turpi feugiat tristique in sit.
                             </a>
-                        </h4>
+                        </h3>
                         <div class="flex items-center pt-5">
                             <img src="{{ asset('assets/images/'.$post['avatar']) }}" alt="" class="w-[65px] rounded-full">
                             <div class="pl-5">
-                                <h6 class="text-sm font-normal text-accent-content!">Posted by</h6>
+                                <p class="mb-0 text-sm leading-[1.2] font-normal text-accent-content!">Posted by</p>
                                 <p class="mt-[5px] text-base font-semibold">{{ $post['author'] }}</p>
                             </div>
                         </div>

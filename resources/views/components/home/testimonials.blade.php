@@ -77,7 +77,7 @@
                                         <div class="flex items-center">
                                             <img src="{{ asset('assets/images/'.$testimonial['image']) }}" alt="" class="rounded-full">
                                             <div class="pl-[30px]">
-                                                <h5 class="text-base font-bold text-accent-content!">{{ $testimonial['name'] }}</h5>
+                                                <p class="mb-2 text-base leading-[1.2] font-bold text-accent-content!">{{ $testimonial['name'] }}</p>
                                                 <span class="mt-[5px] inline-block text-sm text-body">{{ $testimonial['role'] }}</span>
                                             </div>
                                         </div>

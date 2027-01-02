@@ -228,3 +228,20 @@ test('content hidden for entrance animations reappears if scripts never start', 
         ->toMatch("/<head>.*classList\\.add\\('reveal'\\).*classList\\.remove\\('reveal'\\).*<\\/head>/s")
         ->not->toContain('data-reveal="fade-up-big"');
 });
+
+test('headings form an outline with one h1 and no skipped levels', function (bool $allSections): void {
+    if ($allSections) {
+        config(['site.sections' => array_fill_keys(array_keys(config('site.sections')), true)]);
+    }
+
+    preg_match_all('/<h([1-6])[\s>]/', $this->get('/')->assertOk()->getContent(), $matches);
+    $levels = array_map(intval(...), $matches[1]);
+
+    expect($levels)->not->toBeEmpty()
+        ->and($levels[0])->toBe(1)
+        ->and(array_count_values($levels)[1])->toBe(1);
+
+    foreach (array_slice($levels, 1) as $index => $level) {
+        expect($level)->toBeLessThanOrEqual($levels[$index] + 1);
+    }
+})->with(['default sections' => false, 'all sections enabled' => true]);

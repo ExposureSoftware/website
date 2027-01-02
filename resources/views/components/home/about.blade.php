@@ -15,10 +15,10 @@
 <section id="about" class="pt-[115px]">
     <div class="site-container">
         <div class="mx-auto text-center lg:w-9/12" data-reveal="fade-up" style="--reveal-delay: 0.3s">
-            <h2 class="text-base font-normal tracking-[5px] uppercase text-accent-content md:text-lg">About Us</h2>
-            <p class="pt-2.5 text-2xl leading-snug font-normal text-heading md:text-[32px]">
+            <p class="mb-2 text-base leading-[1.2] font-normal tracking-[5px] uppercase text-accent-content md:text-lg">About Us</p>
+            <h2 class="mb-4 pt-2.5 text-2xl leading-snug font-normal text-heading md:text-[32px]">
                 <span class="font-bold">More than 25 years</span> of professional experience, working for you.
-            </p>
+            </h2>
         </div>
 
         <div class="mt-[60px] text-center" data-reveal="fade" style="--reveal-delay: 0.5s">
