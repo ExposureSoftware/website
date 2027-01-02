@@ -45,6 +45,8 @@ new class extends Component
 @php
     // Flux fields restyled to the site's softly bordered inputs.
     $label = 'mb-2! text-base! font-bold! text-ink!';
+    // Flux's red-500 errors are 3.8:1 on white; red-700 meets WCAG AA.
+    $error = 'text-red-700!';
     $input = 'h-[55px]! rounded-[7px]! border-line! bg-white! px-5! text-base! text-ink! shadow-none!';
 @endphp
 
@@ -52,23 +54,30 @@ new class extends Component
     <flux:field>
         <flux:label :class="$label">Name</flux:label>
         <flux:input wire:model="name" autocomplete="name" :class:input="$input" />
-        <flux:error name="name" />
+        <flux:error name="name" :class="$error" />
     </flux:field>
 
     <flux:field>
         <flux:label :class="$label">Email</flux:label>
         <flux:input wire:model="email" type="email" autocomplete="email" :class:input="$input" />
-        <flux:error name="email" />
+        <flux:error name="email" :class="$error" />
     </flux:field>
 
     <flux:field class="sm:col-span-2">
         <flux:label :class="$label">Message</flux:label>
         <flux:textarea wire:model="message" placeholder="What are you hoping to build?" rows="7" resize="vertical" class="rounded-[7px]! border-line! bg-white! px-5! py-3! text-base! text-ink! shadow-none!" />
-        <flux:error name="message" />
+        <flux:error name="message" :class="$error" />
     </flux:field>
 
     @if ($sent)
-        <flux:callout variant="success" icon="check-circle" class="sm:col-span-2" heading="Thanks! Your message has been sent." text="We'll get back to you soon." />
+        {{-- Flux's success callout is too pale to meet WCAG AA, so this is plain markup in darker green. --}}
+        <div role="status" class="flex gap-3 rounded-[7px] border border-green-200 bg-green-50 px-5 py-4 sm:col-span-2">
+            <flux:icon.check-circle variant="solid" class="size-5 shrink-0 text-green-700" />
+            <div class="text-sm text-green-900">
+                <p class="mb-0 font-bold text-green-900">Thanks! Your message has been sent.</p>
+                <p class="mb-0 text-green-900">We'll get back to you soon.</p>
+            </div>
+        </div>
     @endif
 
     <div class="sm:col-span-2">
