@@ -33,7 +33,7 @@ return [
     | Social profile URLs, keyed by network. Networks left null are hidden.
     */
     'social' => [
-        'LinkedIn' => null,
+        'LinkedIn' => 'https://www.linkedin.com/company/exposure-software/',
         'GitHub' => null,
         'X' => null,
         'Facebook' => null,
