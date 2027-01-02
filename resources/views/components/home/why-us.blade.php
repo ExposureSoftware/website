@@ -30,7 +30,7 @@
             Big-agency experience, <span>small-business attention.</span>
         </x-home.section-title>
 
-        <div class="mt-[60px] bg-white shadow-card" data-reveal="fade-up" style="--reveal-delay: 0.6s">
+        <div class="mt-[60px] bg-surface shadow-card" data-reveal="fade-up" style="--reveal-delay: 0.6s">
             <div class="grid lg:grid-cols-3">
                 @foreach ($reasons as $reason)
                     <div @class([

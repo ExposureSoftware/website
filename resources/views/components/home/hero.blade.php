@@ -5,7 +5,7 @@
                 Central Florida Web Development
             </p>
 
-            <h1 class="pt-2.5 text-[28px] font-normal text-black sm:text-[34px] md:text-[60px] lg:text-[48px] xl:text-[60px] [&_b]:font-bold" data-reveal="fade-up" style="--reveal-delay: 0.2s">
+            <h1 class="pt-2.5 text-[28px] font-normal text-ink sm:text-[34px] md:text-[60px] lg:text-[48px] xl:text-[60px] [&_b]:font-bold" data-reveal="fade-up" style="--reveal-delay: 0.2s">
                 <b>Your partner</b> for the <span class="text-accent-content">web</span>, from first idea to <b>launch.</b>
             </h1>
 

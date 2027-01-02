@@ -5,10 +5,9 @@
 @source '../../vendor/livewire/flux/stubs/**/*.blade.php';
 
 /*
- * The site is light only. Tailwind's dark: variant would otherwise follow the
- * visitor's system setting and give Flux components their dark-mode colors
- * (pale text on pale backgrounds) on this light page. Tying it to a .dark
- * class, which nothing sets, keeps everything in light mode.
+ * Dark mode follows the .dark class on <html>, which Flux's @fluxAppearance
+ * sets from the visitor's choice in the theme toggle, or their system setting
+ * by default, rather than from the prefers-color-scheme media query alone.
  */
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -91,8 +90,12 @@
     --color-steel-900: #25394b;
     --color-steel-950: #111f2d;
 
-    /* Roles the markup uses, mapped onto the brand palette. */
+    /*
+     * Roles the markup uses, mapped onto the brand palette. Dark mode remaps
+     * them below, so markup written with roles works in both.
+     */
     --color-page: var(--color-steel-50);
+    --color-surface: #ffffff;
     --color-ink: var(--color-navy-950);
     --color-heading: var(--color-navy-900);
     --color-body: var(--color-steel-700);
@@ -112,6 +115,44 @@
     --shadow-float: 0 30px 70px 0 rgb(11 26 46 / 0.08);
 
     --animate-spin-slow: spin 1.2s linear infinite;
+
+    /* Flux draws its menus and controls in zinc; use the brand's steel instead. */
+    --color-zinc-50: var(--color-steel-50);
+    --color-zinc-100: var(--color-steel-100);
+    --color-zinc-200: var(--color-steel-200);
+    --color-zinc-300: var(--color-steel-300);
+    --color-zinc-400: var(--color-steel-400);
+    --color-zinc-500: var(--color-steel-500);
+    --color-zinc-600: var(--color-steel-600);
+    --color-zinc-700: var(--color-navy-800);
+    --color-zinc-800: var(--color-navy-900);
+    --color-zinc-900: #132338;
+    --color-zinc-950: var(--color-navy-950);
+}
+
+/*
+ * Dark mode: the same roles on a navy page. Text colors keep at least 4.5:1
+ * against both page and surface; the accent flips to the logo's cyan so
+ * filled buttons stay visible on navy.
+ */
+@layer theme {
+    .dark {
+        --color-page: var(--color-navy-950);
+        --color-surface: #132338;
+        --color-ink: var(--color-steel-50);
+        --color-heading: var(--color-navy-100);
+        --color-body: var(--color-steel-300);
+        --color-line: var(--color-navy-800);
+        --color-soft: var(--color-navy-900);
+
+        --color-accent: var(--color-cyan-300);
+        --color-accent-content: var(--color-azure-400);
+        --color-accent-foreground: var(--color-navy-950);
+
+        --shadow-soft: 0 20px 50px 0 rgb(0 0 0 / 0.35);
+        --shadow-card: 0 0 30px 0 rgb(0 0 0 / 0.35);
+        --shadow-float: 0 30px 70px 0 rgb(0 0 0 / 0.4);
+    }
 }
 
 /*
@@ -132,6 +173,11 @@
 @layer base {
     html {
         color-scheme: light;
+
+        &.dark {
+            color-scheme: dark;
+        }
+
         scroll-behavior: smooth;
     }
 

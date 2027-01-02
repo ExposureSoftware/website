@@ -31,8 +31,8 @@
 
         <ul class="grid gap-[30px] pt-[30px] md:grid-cols-3">
             @foreach ($options as $option)
-                <li class="flex flex-col rounded-[7px] bg-white px-[30px] pt-10 pb-[35px] shadow-card" data-reveal="fade-up" style="--reveal-delay: {{ 0.2 + 0.2 * $loop->iteration }}s">
-                    <div class="flex size-14 items-center justify-center rounded-full bg-navy-950 text-cyan-300" aria-hidden="true">
+                <li class="flex flex-col rounded-[7px] bg-surface px-[30px] pt-10 pb-[35px] shadow-card" data-reveal="fade-up" style="--reveal-delay: {{ 0.2 + 0.2 * $loop->iteration }}s">
+                    <div class="flex size-14 items-center justify-center rounded-full bg-navy-950 text-cyan-300 dark:bg-navy-800" aria-hidden="true">
                         <flux:icon :icon="$option['icon']" variant="outline" class="size-7" />
                     </div>
                     <h3 class="mt-[25px] text-xl font-bold">{{ $option['title'] }}</h3>

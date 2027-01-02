@@ -21,11 +21,11 @@
         ->map(fn (string $url, string $name): array => ['url' => $url, 'path' => $icons[$name]]);
 @endphp
 
-<footer id="footer" class="bg-cover bg-center bg-no-repeat" style="background-image: url('{{ asset('assets/images/footer-bg.jpg') }}')">
+<footer id="footer" class="bg-cover bg-center bg-no-repeat dark:bg-surface dark:bg-none!" style="background-image: url('{{ asset('assets/images/footer-bg.jpg') }}')">
     <div class="site-container">
         <div class="grid gap-x-[30px] gap-y-10 pt-[70px] pb-[50px] sm:grid-cols-2 lg:grid-cols-12">
             <div class="sm:col-span-2 lg:col-span-5">
-                <a href="#home" class="inline-flex items-center gap-1.5 text-black">
+                <a href="#home" class="inline-flex items-center gap-1.5 text-ink">
                     <img class="h-10 w-10" src="{{ asset('assets/images/logo.png') }}" alt="" width="40" height="40">
                     <x-home.wordmark />
                 </a>

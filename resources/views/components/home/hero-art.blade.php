@@ -22,7 +22,7 @@
         </filter>
     </defs>
 
-    <circle cx="320" cy="290" r="270" fill="url(#hero-art-glow)" />
+    <circle cx="320" cy="290" r="270" fill="url(#hero-art-glow)" class="dark:opacity-15" />
 
     {{-- The browser window and the site inside it. --}}
     <g transform="translate(40 70)">
@@ -66,7 +66,7 @@
     {{-- The code behind it. --}}
     <g transform="translate(0 360)">
         <g data-reveal="fade-up" style="--reveal-delay: 0.6s">
-            <rect width="230" height="150" rx="14" fill="#0b1a2e" filter="url(#hero-art-shadow)" />
+            <rect width="230" height="150" rx="14" fill="#0b1a2e" stroke="#344b6b" filter="url(#hero-art-shadow)" />
             <circle cx="18" cy="18" r="4" fill="#344b6b" />
             <circle cx="32" cy="18" r="4" fill="#344b6b" />
             <circle cx="46" cy="18" r="4" fill="#344b6b" />
@@ -89,7 +89,7 @@
     {{-- The same site on a phone. --}}
     <g transform="translate(508 190)">
         <g data-reveal="fade-up" style="--reveal-delay: 0.8s">
-            <rect width="124" height="250" rx="20" fill="#0b1a2e" filter="url(#hero-art-shadow)" />
+            <rect width="124" height="250" rx="20" fill="#0b1a2e" stroke="#344b6b" filter="url(#hero-art-shadow)" />
             <rect x="6" y="6" width="112" height="238" rx="15" fill="#fff" />
             <rect x="47" y="12" width="30" height="6" rx="3" fill="#0b1a2e" />
             <rect x="14" y="28" width="96" height="78" rx="9" fill="url(#hero-art-brand)" />

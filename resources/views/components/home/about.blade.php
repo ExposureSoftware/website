@@ -8,7 +8,7 @@
     $facts = [
         ['value' => 25, 'suffix' => '+', 'label' => 'Years of professional experience', 'gradient' => 'from-cyan-300 to-azure-600'],
         ['value' => 'Laravel', 'label' => 'Our framework of choice since 2015', 'gradient' => 'from-azure-600 to-violet-700'],
-        ['value' => 'Central FL', 'label' => 'Based in Plant City', 'gradient' => 'from-violet-700 to-navy-950'],
+        ['value' => 'Central FL', 'label' => 'Based in Plant City', 'gradient' => 'from-violet-700 to-navy-950 dark:to-azure-300'],
     ];
 @endphp
 
@@ -30,7 +30,7 @@
                         width="720"
                         height="720"
                         loading="lazy"
-                        class="aspect-square w-full rounded-full border-4 border-white object-cover"
+                        class="aspect-square w-full rounded-full border-4 border-surface object-cover"
                     >
                 </div>
                 <figcaption class="mt-5 text-center">
