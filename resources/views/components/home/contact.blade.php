@@ -4,7 +4,7 @@
     $details = array_values(array_filter([
         $contact['email'] ? ['icon' => 'envelope', 'color' => 'bg-azure-600', 'text' => $contact['email'], 'href' => 'mailto:'.$contact['email']] : null,
         $contact['phone'] ? ['icon' => 'phone', 'color' => 'bg-violet-700', 'text' => $contact['phone'], 'href' => 'tel:'.preg_replace('/[^\d+]/', '', $contact['phone'])] : null,
-        $contact['location'] ? ['icon' => 'map-pin', 'color' => 'bg-ink', 'text' => $contact['location'], 'href' => null] : null,
+        $contact['location'] ? ['icon' => 'map-pin', 'color' => 'bg-navy-950 dark:bg-navy-800', 'text' => $contact['location'], 'href' => null] : null,
     ]));
 @endphp
 
@@ -46,7 +46,7 @@
             @endif
         </div>
 
-        <div class="rounded-[7px] bg-white p-[25px] shadow-card sm:p-10 lg:col-span-7" data-reveal="fade-up" style="--reveal-delay: 0.5s">
+        <div class="rounded-[7px] bg-surface p-[25px] shadow-card sm:p-10 lg:col-span-7" data-reveal="fade-up" style="--reveal-delay: 0.5s">
             <livewire:contact-form />
         </div>
     </div>
