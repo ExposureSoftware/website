@@ -3,6 +3,12 @@
 return [
 
     /*
+    | The business name as shown to visitors. Kept apart from app.name, which
+    | comes from the environment and also prefixes shared cache keys.
+    */
+    'name' => 'Exposure Software',
+
+    /*
     | Default page title and meta description, used by search results and
     | link previews. A page can pass its own to the site layout.
     */
@@ -13,6 +19,16 @@ return [
     | The site's tagline, used wherever the brand needs a one-line summary.
     */
     'tagline' => 'Big-agency experience, small-business attention.',
+
+    /*
+    | The image shown when the site is shared on LinkedIn and elsewhere.
+    */
+    'share_image' => [
+        'path' => 'og-image.png',
+        'width' => 1200,
+        'height' => 630,
+        'alt' => 'Exposure Software: Big-agency experience, small-business attention. Web development in Central Florida.',
+    ],
 
     /*
     | Home page sections that can be turned off until they have real content.
