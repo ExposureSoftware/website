@@ -22,6 +22,9 @@
 @include('partials.structured-data')
 
 <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="32x32">
+{{-- Browsers that support it pick the icon for their own light or dark UI; the .ico is the fallback. --}}
+<link rel="icon" type="image/png" href="{{ asset('favicon-light.png') }}" sizes="32x32" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="{{ asset('favicon-dark.png') }}" sizes="32x32" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 <link rel="manifest" href="{{ asset('site.webmanifest') }}">
 <meta name="theme-color" content="#0b1a2e">

@@ -27,6 +27,16 @@ test('the header and footer swap to a dark logo in the dark theme', function ():
     expect(public_path('assets/images/logo-dark.png'))->toBeFile();
 });
 
+test('browsers get a favicon for their light or dark UI', function (): void {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('href="'.asset('favicon-light.png').'" sizes="32x32" media="(prefers-color-scheme: light)"', false)
+        ->assertSee('href="'.asset('favicon-dark.png').'" sizes="32x32" media="(prefers-color-scheme: dark)"', false);
+
+    expect(public_path('favicon-light.png'))->toBeFile()
+        ->and(public_path('favicon-dark.png'))->toBeFile();
+});
+
 test('the header and footer use the self-hosted logo', function (): void {
     $this->get('/')
         ->assertOk()
