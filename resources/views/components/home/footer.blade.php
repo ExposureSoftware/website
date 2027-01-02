@@ -26,7 +26,7 @@
         <div class="grid gap-x-[30px] gap-y-10 pt-[70px] pb-[50px] sm:grid-cols-2 lg:grid-cols-12">
             <div class="sm:col-span-2 lg:col-span-5">
                 <a href="#home" class="inline-flex items-center gap-1.5 text-ink">
-                    <img class="h-10 w-10" src="{{ asset('assets/images/logo.png') }}" alt="" width="40" height="40">
+                    <x-home.logo />
                     <x-home.wordmark />
                 </a>
                 <p class="mt-[25px] mb-0 text-lg font-bold text-ink">{{ config('site.tagline') }}</p>

@@ -13,6 +13,20 @@ test('the page links self-hosted icons that exist', function (): void {
     }
 });
 
+test('the header and footer swap to a dark logo in the dark theme', function (): void {
+    $html = $this->get('/')->assertOk()->getContent();
+
+    foreach (['header', 'footer'] as $landmark) {
+        $section = (string) str($html)->after("<{$landmark}")->before("</{$landmark}>");
+
+        expect($section)
+            ->toMatch('#<img src="'.preg_quote(asset('assets/images/logo.png'), '#').'"[^>]*class="[^"]*dark:hidden#')
+            ->toMatch('#<img src="'.preg_quote(asset('assets/images/logo-dark.png'), '#').'"[^>]*class="[^"]*hidden[^"]*dark:block#');
+    }
+
+    expect(public_path('assets/images/logo-dark.png'))->toBeFile();
+});
+
 test('the header and footer use the self-hosted logo', function (): void {
     $this->get('/')
         ->assertOk()
