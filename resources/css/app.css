@@ -5,6 +5,14 @@
 @source '../../vendor/livewire/flux/stubs/**/*.blade.php';
 
 /*
+ * The site is light only. Tailwind's dark: variant would otherwise follow the
+ * visitor's system setting and give Flux components their dark-mode colors
+ * (pale text on pale backgrounds) on this light page. Tying it to a .dark
+ * class, which nothing sets, keeps everything in light mode.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
  * Design tokens. Breakpoints are Tailwind's defaults (sm 640, md 768,
  * lg 1024, xl 1280, 2xl 1536); the colors come from the logo.
  */
@@ -123,6 +131,7 @@
 
 @layer base {
     html {
+        color-scheme: light;
         scroll-behavior: smooth;
     }
 
