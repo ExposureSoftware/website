@@ -34,7 +34,7 @@ return [
     */
     'social' => [
         'LinkedIn' => 'https://www.linkedin.com/company/exposure-software/',
-        'GitHub' => null,
+        'GitHub' => 'https://github.com/ExposureSoftware',
         'X' => null,
         'Facebook' => null,
         'Instagram' => null,
