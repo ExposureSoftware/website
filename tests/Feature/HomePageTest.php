@@ -125,7 +125,8 @@ test('the default title and description fit in search results', function (): voi
 test('the about section introduces the company and its founder', function (): void {
     $this->get('/')
         ->assertOk()
-        ->assertSeeInOrder(['About Us', 'More than 25 years', 'based in Plant City', 'founded in 2020 by Marshall Davis'])
+        ->assertSeeInOrder(['About Us', 'More than 25 years', 'marshall-davis.jpg', 'alt="Portrait of Marshall Davis"', 'Founder', 'based in Plant City', 'founded in 2020 by Marshall Davis'], false)
+        ->assertDontSee('about.png')
         ->assertDontSee('Our 10 years working experience')
         ->assertDontSee('Duis et metus');
 });
