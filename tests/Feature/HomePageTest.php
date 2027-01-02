@@ -260,3 +260,17 @@ test('the business name and legal name come from config', function (): void {
         ->and($html)->toContain('<meta property="og:site_name" content="Acme Widgets">')
         ->and($html)->toContain('&copy; 2011&ndash;'.now()->year.' Acme Widgets Inc.');
 });
+
+test('dark mode follows the system by default and can be chosen in the header', function (): void {
+    $html = $this->get('/')->assertOk()->getContent();
+    $head = str($html)->after('<head>')->before('</head>');
+    $header = str($html)->after('<header')->before('</header>');
+
+    expect((string) $head)->toContain('prefers-color-scheme: dark')->toContain('flux.appearance');
+
+    expect((string) $header)
+        ->toContain('aria-label="Color theme"')
+        ->toContain("\$flux.appearance = 'light'")
+        ->toContain("\$flux.appearance = 'dark'")
+        ->toContain("\$flux.appearance = 'system'");
+});

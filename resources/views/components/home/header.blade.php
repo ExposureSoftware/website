@@ -52,18 +52,22 @@
                 <x-home.wordmark />
             </a>
 
-            <button
-                type="button"
-                class="group lg:hidden"
-                @click="open = !open"
-                :aria-expanded="open.toString()"
-                aria-controls="site-nav"
-                aria-label="Toggle navigation"
-            >
-                <span class="relative my-[5px] block h-0.5 w-[30px] bg-ink transition-all duration-300" :class="open && 'top-[7px] rotate-45'"></span>
-                <span class="relative my-[5px] block h-0.5 w-[30px] bg-ink transition-all duration-300" :class="open && 'opacity-0'"></span>
-                <span class="relative my-[5px] block h-0.5 w-[30px] bg-ink transition-all duration-300" :class="open && '-top-[7px] rotate-[135deg]'"></span>
-            </button>
+            <div class="flex items-center gap-3 lg:order-last lg:ml-[30px]">
+                <x-home.theme-toggle />
+
+                <button
+                    type="button"
+                    class="group lg:hidden"
+                    @click="open = !open"
+                    :aria-expanded="open.toString()"
+                    aria-controls="site-nav"
+                    aria-label="Toggle navigation"
+                >
+                    <span class="relative my-[5px] block h-0.5 w-[30px] bg-ink transition-all duration-300" :class="open && 'top-[7px] rotate-45'"></span>
+                    <span class="relative my-[5px] block h-0.5 w-[30px] bg-ink transition-all duration-300" :class="open && 'opacity-0'"></span>
+                    <span class="relative my-[5px] block h-0.5 w-[30px] bg-ink transition-all duration-300" :class="open && '-top-[7px] rotate-[135deg]'"></span>
+                </button>
+            </div>
 
             <div
                 id="site-nav"

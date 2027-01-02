@@ -36,4 +36,6 @@
     setTimeout(() => window.revealStarted || document.documentElement.classList.remove('reveal'), 3000);
 </script>
 
+@fluxAppearance
+
 @vite(['resources/css/app.css', 'resources/js/app.js'])
